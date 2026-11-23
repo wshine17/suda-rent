@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>车队 · 速达租车</title>
+  <meta name="description" content="按城市、动力和预算查看速达租车演示车队。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">速达租车</a>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="cars.html" aria-current="page">车队</a>
+      <a href="book.html">预订</a>
+      <span class="demo">演示</span>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <p class="kicker" id="trip-label">可租车辆</p>
+      <h1 id="page-title">可租的车</h1>
+    </div>
+    <section class="section">
+      <div class="toolbar">
+        <label class="city-pick">城市
+          <select id="city"></select>
+        </label>
+        <div class="chips" role="group" aria-label="筛选">
+          <button class="chip" type="button" data-chip="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-chip="ev" aria-pressed="false">电动</button>
+          <button class="chip" type="button" data-chip="suv" aria-pressed="false">SUV</button>
+          <button class="chip" type="button" data-chip="cheap" aria-pressed="false">200 元内</button>
+        </div>
+      </div>
+      <div class="grid" id="list"></div>
+      <p class="empty" id="empty" hidden>这个条件下没有车。换个城市，或改回全部。</p>
+    </section>
+  </main>
+
+  <footer class="foot">速达租车演示站。价格是写在页面里的示例，不是实时报价。</footer>
+  <script src="js/data.js"></script>
+  <script src="js/cars.js"></script>
+</body>
+</html>

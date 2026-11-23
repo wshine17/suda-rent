@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>速达租车 · 周末出城</title>
+  <meta name="description" content="速达租车演示站。上海、杭州、成都、深圳可选轿车、SUV 和电动车。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">速达租车</a>
+    <nav>
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="cars.html">车队</a>
+      <a href="book.html">预订</a>
+      <span class="demo">演示</span>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker">周末短租</p>
+        <h1>出城两天<br>车在门口</h1>
+        <p class="lede">上海、杭州、成都、深圳可以取车。选城市和日期，看这一趟有哪些车。这是演示站，提交预订不会扣款，也没有真实门店。</p>
+      </div>
+      <form class="slip" id="find" action="cars.html" method="get">
+        <p class="slip-kicker">取车单</p>
+        <label>城市
+          <select name="city">
+            <option>上海</option>
+            <option>杭州</option>
+            <option>成都</option>
+            <option>深圳</option>
+          </select>
+        </label>
+        <div class="dates">
+          <label>取车<input type="date" name="from" required></label>
+          <label>还车<input type="date" name="to" required></label>
+        </div>
+        <button class="btn" type="submit">看可租的车</button>
+        <p class="slip-error" id="date-error" role="alert"></p>
+      </form>
+    </section>
+
+    <ul class="cities">
+      <li><a href="cars.html?city=上海">上海<span>人民广场取车</span></a></li>
+      <li><a href="cars.html?city=杭州">杭州<span>湖滨取车</span></a></li>
+      <li><a href="cars.html?city=成都">成都<span>春熙路取车</span></a></li>
+      <li><a href="cars.html?city=深圳">深圳<span>福田取车</span></a></li>
+    </ul>
+
+    <section class="section">
+      <h2>这周还能开走</h2>
+      <div class="grid" id="featured"></div>
+    </section>
+
+    <section class="section">
+      <h2>怎么租</h2>
+      <ol class="steps">
+        <li><span>1</span><div><strong>选定城市和日子</strong><span class="muted">至少租一天</span></div></li>
+        <li><span>2</span><div><strong>挑一辆车</strong><span class="muted">按电动、SUV 或预算筛</span></div></li>
+        <li><span>3</span><div><strong>填写取车人</strong><span class="muted">演示停在这一步</span></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">速达租车演示站。预订只留在这台浏览器里，没有门店，也不会扣款。</footer>
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

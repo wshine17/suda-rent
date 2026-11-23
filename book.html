@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>预订 · 速达租车</title>
+  <meta name="description" content="填写速达租车演示订单。提交后不会扣款。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">速达租车</a>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="cars.html">车队</a>
+      <a href="book.html" aria-current="page">预订</a>
+      <span class="demo">演示</span>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <p class="kicker">演示订单</p>
+      <h1>填写取车人</h1>
+    </div>
+    <section class="section" id="stage">
+      <p class="summary" id="summary">先去车队挑一辆车。</p>
+      <form class="form" id="book" hidden>
+        <label>取车人<input name="person" autocomplete="name" required></label>
+        <label>手机<input name="phone" inputmode="numeric" autocomplete="tel" required></label>
+        <label>城市
+          <select name="city" id="book-city"></select>
+        </label>
+        <div class="dates">
+          <label>取车<input type="date" name="from" required></label>
+          <label>还车<input type="date" name="to" required></label>
+        </div>
+        <button class="btn" type="submit">提交演示订单</button>
+        <p class="error" id="form-error" role="alert"></p>
+      </form>
+      <div class="receipt" id="receipt" hidden>
+        <p class="kicker">已记下，没有扣款</p>
+        <p class="order" id="order-no"></p>
+        <p id="order-summary"></p>
+        <p><a href="cars.html">再看别的车</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">速达租车演示站。订单号只显示在当前页面，刷新后不会保存。</footer>
+  <script src="js/data.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>
