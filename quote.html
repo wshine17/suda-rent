@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>租车报价工具 · 手机版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ivory:#f7f3ec;--card:#fffdf8;--terra:#c25e3a;--terra-d:#a34a2b;--ink:#2b2118;--mut:#7a6a5c;--line:#e7dccb;--green:#2e7d5b;--red:#b3402e}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--ivory);color:var(--ink);font-size:19px;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom))}
+.top{background:linear-gradient(135deg,#3a2a1e,#5a3d28);color:#fdf6ea;border-radius:20px;padding:22px 18px;margin-bottom:14px}
+.top h1{margin:0;font-size:29px;letter-spacing:1px}
+.top p{margin:6px 0 0;color:#e8d5bd;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 12px;font-size:21px}
+.card h2 .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;align-items:center;justify-content:center;font-size:16px;margin-right:8px;vertical-align:-3px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types button{min-height:68px;font-size:19px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:14px;color:var(--ink);cursor:pointer;padding:8px}
+.types button small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}
+.types button.on{border-color:var(--terra);background:#fbeee6;color:var(--terra-d)}
+.types button.on small{color:var(--terra-d)}
+label{display:block;font-size:16px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+input,textarea,select{width:100%;min-width:0;max-width:100%;font-size:19px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;min-height:54px}
+input:focus,textarea:focus{outline:2px solid var(--terra);border-color:var(--terra)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2>*{min-width:0}
+.stack>*{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;min-height:54px;text-align:left}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.chips button{min-height:50px;padding:8px 16px;font-size:17px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;color:var(--ink)}
+.chips button.on{border-color:var(--terra);background:#fbeee6;color:var(--terra-d)}
+.addon{display:grid;grid-template-columns:1fr 92px 84px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e6d6}
+.addon .nm{font-size:17px;font-weight:600}
+.addon .nm small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.addon input{text-align:center;padding:10px 6px;font-size:19px}
+.addon .amt{text-align:right;font-weight:800;color:var(--terra-d);font-size:18px;white-space:nowrap}
+.stepper{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center}
+.stepper button{min-height:50px;font-size:24px;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--terra-d)}
+.stepper input{min-height:50px}
+.totalBar{background:#3a2a1e;color:#fdf6ea;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.totalBar .lab{font-size:16px;color:#e8d5bd}
+.totalBar .val{font-size:36px;font-weight:800}
+.totalBar .val small{font-size:17px;font-weight:600}
+.hint{font-size:15px;color:var(--mut);margin-top:8px}
+#sheet{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 20px;box-shadow:0 4px 18px rgba(58,42,30,.10)}
+.sheetHead{border-bottom:3px solid var(--terra);padding-bottom:12px}
+.sheetHead .co{font-size:27px;font-weight:800;color:#3a2a1e;letter-spacing:1px}
+.sheetHead .meta{font-size:14px;color:var(--mut);margin-top:4px}
+.sheetTitle{font-size:23px;font-weight:800;margin:16px 0 4px}
+.sheetSub{color:var(--mut);font-size:16px;margin-bottom:12px}
+.priceBar{background:var(--terra);color:#fff;border-radius:10px;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.priceBar .lab{font-size:15px;color:#ffe3d3}
+.priceBar .val{font-size:33px;font-weight:800}
+.priceBar .val small{font-size:16px;font-weight:600}
+.sec{margin-top:16px}
+.sec h3{margin:0 0 6px;font-size:18px;color:var(--terra-d)}
+.sec ul{margin:0;padding:0;list-style:none}
+.sec li{padding:6px 0;border-bottom:1px solid #f3ead9;font-size:17px}
+.foot{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:16px}
+.foot a{color:var(--terra-d);font-weight:800;text-decoration:none}
+.bigBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bigBtns button,.bigBtns a{min-height:58px;font-size:18px;font-weight:700;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.actionBar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;max-width:560px;margin:0 auto;z-index:50}
+.actionBar button{min-height:62px;font-size:18px;font-weight:800;border-radius:14px;border:none;cursor:pointer}
+.btnMain{background:var(--green);color:#fff}
+.btnSub{background:#fbeee6;color:var(--terra-d)}
+.histItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #f0e6d6}
+.histItem .t{font-size:17px;font-weight:700}
+.histItem .s{font-size:14px;color:var(--mut)}
+.histItem button{min-height:48px;padding:6px 14px;font-size:16px;font-weight:700;border-radius:10px;border:none;background:#fbeee6;color:var(--terra-d);cursor:pointer;flex:0 0 auto}
+.histItem button.delH{background:#fdecea;color:var(--red)}
+#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#2b2118;color:#fff;padding:13px 22px;border-radius:999px;font-size:17px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#imgModal{position:fixed;inset:0;background:rgba(30,20,12,.88);z-index:200;display:none;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
+#imgModal.show{display:block}
+#imgModal img{width:100%;border-radius:12px;display:block;background:#fff}
+#imgModal .tip{color:#fdf6ea;text-align:center;font-size:18px;font-weight:700;margin:0 0 12px}
+#imgModal .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#imgModal button{min-height:60px;font-size:18px;font-weight:800;border-radius:14px;border:none;cursor:pointer}
+#btnShareImg{background:var(--green);color:#fff}#btnCloseImg{background:#fbeee6;color:var(--terra-d)}
+button[disabled]{opacity:.55}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}.top,.card,.actionBar,#toast,.noPrint{display:none!important}#sheetCard{display:block!important;border:none;padding:0}#sheet{border:none;box-shadow:none;padding:10mm}@page{size:A4;margin:8mm}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 id="topCo">南通速达租车 · 报价工具</h1>
+    <p>选类型 → 填客户 → 点绿色按钮复制，发微信就行</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>选报价类型</h2>
+    <div class="types" id="typeBtns">
+      <button type="button" data-type="monthly" class="on">包月<small>11,200 元/月</small></button>
+      <button type="button" data-type="hongqiao">南通⇄虹桥机场<small>600 元全包</small></button>
+      <button type="button" data-type="pudong">南通⇄浦东机场<small>600 元全包</small></button>
+      <button type="button" data-type="xingdong">兴东机场接送<small>价格自己填</small></button>
+      <button type="button" data-type="day">市内包天<small>价格自己填</small></button>
+      <button type="button" data-type="custom">自定义<small>自己写</small></button>
+    </div>
+    <noscript><p class="hint">当前预览环境未运行脚本，选项可看但点选和自动算价需用浏览器或微信「用浏览器打开」。</p></noscript>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>填客户和日期</h2>
+    <label>客户公司 / 姓名（可不填）</label>
+    <input id="customer" placeholder="例如：某某公司 张经理" autocomplete="off">
+    <div class="chips" id="custChips"></div>
+    <div class="stack">
+      <div><label>用车日期</label><input id="useDate" type="date"></div>
+      <div><label>车型</label><input id="car" value="别克 GL8（7座）"></div>
+    </div>
+    <label>服务地区 / 路线</label>
+    <input id="route" value="南通地区">
+    <label>报价标题</label>
+    <input id="title" value="别克 GL8 包月用车服务">
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>价格（自动算总价）</h2>
+    <div class="grid2">
+      <div><label>基础价（元）</label><input id="price" type="number" inputmode="numeric" value="11200"></div>
+      <div><label>单位</label><input id="unit" value="元/月"></div>
+    </div>
+    <div class="chips" id="priceChips"><button type="button">¥10,000</button><button type="button">¥10,600</button><button type="button">¥11,200</button><button type="button">¥11,800</button></div>
+    <label>数量（几趟 / 几个月）</label>
+    <div class="stepper">
+      <button type="button" id="qtyMinus">−</button>
+      <input id="qty" type="number" inputmode="numeric" value="1" style="text-align:center">
+      <button type="button" id="qtyPlus">＋</button>
+    </div>
+    <label>加收项（填数量，没有就填 0）</label>
+    <div id="addons">
+      <div class="addon"><div class="nm">超时加班<small>20 元/小时</small></div><input type="number" inputmode="numeric" value="0" id="addon_overtime" aria-label="超时加班数量"><div class="amt" id="amt_overtime">¥0</div></div>
+      <div class="addon"><div class="nm">超里程<small>3 元/公里</small></div><input type="number" inputmode="numeric" value="0" id="addon_overkm" aria-label="超里程数量"><div class="amt" id="amt_overkm">¥0</div></div>
+      <div class="addon"><div class="nm">出南通司机加收<small>100 元/次</small></div><input type="number" inputmode="numeric" value="0" id="addon_outcity" aria-label="出南通司机加收数量"><div class="amt" id="amt_outcity">¥0</div></div>
+      <div class="addon"><div class="nm">司机午餐补贴<small>30 元/餐</small></div><input type="number" inputmode="numeric" value="0" id="addon_lunch" aria-label="司机午餐补贴数量"><div class="amt" id="amt_lunch">¥0</div></div>
+    </div>
+    <div class="grid2">
+      <div><label>发票</label><input id="invoice" value="含税 · 增值税普通发票"></div>
+      <div><label>报价有效期（天）</label><input id="validDays" type="number" inputmode="numeric" value="15"></div>
+    </div>
+    <label>备注（可不填）</label>
+    <input id="note" placeholder="例如：需提前一天预约">
+    <div class="totalBar"><div class="lab">总价（自动算）</div><div class="val" id="totalVal">¥11,200</div></div>
+    <p class="hint" id="totalBreak"></p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>公司名称和电话</h2>
+    <div class="chips" id="coChips">
+      <button data-co="南通速达租车">南通速达租车</button>
+      <button data-co="速途租车">速途租车</button>
+    </div>
+    <input id="company" value="南通速达租车" style="margin-top:10px">
+    <div class="grid2">
+      <div><label>联系人</label><input id="contact" value="吴松林"></div>
+      <div><label>电话</label><input id="phone" type="tel" value="13606291448"></div>
+    </div>
+    <p class="hint">改一次就记住。草稿也会自动保存，关掉再打开还在。</p>
+  </div>
+
+  <div class="card" id="sheetCard" style="padding:12px">
+    <h2 class="noPrint" style="padding:4px 4px 0"><span class="n">5</span>报价单预览</h2>
+    <div id="sheet"><div class="sheetHead"><div class="co">南通速达租车</div><div class="meta">商业报价单</div></div><div class="sheetTitle">别克 GL8 包月用车服务</div><div class="priceBar"><div class="lab">含税 · 增值税普通发票</div><div class="val">¥ 11,200</div></div><div class="foot">联系人：<b>吴松林</b>　<a href="tel:13606291448">13606291448</a></div></div>
+    <div class="bigBtns noPrint">
+      <button id="btnImage">🖼 生成图片分享</button>
+      <button id="btnPrint">🖨 打印 / 存 PDF</button>
+      <button id="btnSave">💾 存入历史记录</button>
+      <a id="btnCall" href="tel:13606291448">📞 拨打电话</a>
+    </div>
+    <p class="hint noPrint">生成图片后选微信发给客户；打印时选「另存为 PDF」。</p>
+  </div>
+
+  <div class="card">
+    <h2>历史记录</h2>
+    <div id="history"><p class="hint">还没有记录。报价后点「存入历史记录」。</p></div>
+  </div>
+</div>
+
+<div class="actionBar">
+  <button class="btnMain" id="btnCopy">📋 复制报价发微信</button>
+  <button class="btnSub" id="btnImage2">发图片</button>
+  <button class="btnSub" id="btnSave2">存记录</button>
+</div>
+<div id="toast"></div>
+<div id="imgModal"><p class="tip">报价图片已生成<br>长按图片可保存到相册，再发微信</p><img id="imgPreview" alt="报价单图片"><div class="row"><button id="btnShareImg">分享 / 保存图片</button><button id="btnCloseImg">关闭</button></div></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var ADDON_DEFS=[
+ {key:"overtime",name:"超时加班",unit:"小时",rate:20},
+ {key:"overkm",name:"超里程",unit:"公里",rate:3},
+ {key:"outcity",name:"出南通司机加收",unit:"次",rate:100},
+ {key:"lunch",name:"司机午餐补贴",unit:"餐",rate:30}
+];
+var PRESETS={
+ monthly:{name:"包月",sub:"11,200 元/月",title:"别克 GL8 包月用车服务",route:"南通地区",price:11200,unit:"元/月",invoice:"含税 · 增值税普通发票",prices:[10000,10600,11200,11800],
+  standard:["每月服务 26 天","每日工作时间 07:30 – 17:30","每月包含里程 1,000 公里","专车专司机，含司机工资、油费、保险、保养"],
+  extra:["超时加班费：20 元/小时","超里程费：3 元/公里","车辆驶出南通市，司机工资加收 100 元/次"],
+  pay:["司机午餐未提供时，补贴 30 元/餐","高速费、停车费由客户承担","司机其他餐费、住宿费由客户承担"]},
+ hongqiao:{name:"南通⇄虹桥机场",sub:"600 元全包",title:"南通 ⇄ 虹桥机场接送（单程）",route:"南通 ⇄ 虹桥机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+  standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
+  extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
+ pudong:{name:"南通⇄浦东机场",sub:"600 元全包",title:"南通 ⇄ 浦东机场接送（单程）",route:"南通 ⇄ 浦东机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+  standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
+  extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
+ xingdong:{name:"兴东机场接送",sub:"价格自己填",title:"南通兴东机场接送",route:"南通市区 ⇄ 兴东机场",price:"",unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[150,200,250,300],
+  standard:["专车接送，提前预约","航班延误免费等待（以沟通为准）"],extra:["超出市区范围另行计价"],pay:["停车费以实际发生为准（可谈全包）"]},
+ day:{name:"市内包天",sub:"价格自己填",title:"南通市内包天用车",route:"南通市区",price:"",unit:"元/天",invoice:"可开具发票 · 支持对公转账",prices:[800,1000,1200,1500],
+  standard:["包天服务，含司机、油费","服务时长与里程以沟通确认为准"],extra:["超时、超里程另行计价"],pay:["高速费、停车费由客户承担"]},
+ custom:{name:"自定义",sub:"自己写",title:"用车服务报价",route:"",price:"",unit:"元",invoice:"可开具发票 · 支持对公转账",prices:[600,1000,11200],
+  standard:["服务内容以沟通确认为准"],extra:[],pay:[]}
+};
+var curType="monthly",rows={standard:[],extra:[],pay:[]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n||0).toLocaleString("zh-CN")}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function quoteNo(){var d=new Date();return "Q"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")}
+var qno=quoteNo();
+var toastTimer=null;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* 加收项行（静态HTML，JS只绑定） */
+ADDON_DEFS.forEach(function(a){$("addon_"+a.key).addEventListener("input",render)});
+/* 类型按钮（静态HTML，JS只绑定） */
+document.querySelectorAll("#typeBtns button").forEach(function(b){
+ b.onclick=function(){applyPreset(b.dataset.type)};
+});
+function applyPreset(k){
+ curType=k;var p=PRESETS[k];
+ $("title").value=p.title;$("route").value=p.route;$("price").value=p.price;$("unit").value=p.unit;$("invoice").value=p.invoice;
+ $("qty").value=1;ADDON_DEFS.forEach(function(a){$("addon_"+a.key).value=0});
+ rows={standard:p.standard.slice(),extra:p.extra.slice(),pay:p.pay.slice()};
+ qno=quoteNo();renderPriceChips();render();
+ if(p.price===""){$("price").focus();toast("填上价格就行")}
+}
+function renderPriceChips(){
+ var box=$("priceChips");box.innerHTML="";
+ (PRESETS[curType].prices||[]).forEach(function(v){
+  var b=document.createElement("button");b.textContent="¥"+fmt(v);
+  b.onclick=function(){$("price").value=v;render()};
+  box.appendChild(b);
+ });
+}
+function renderCustChips(){
+ var box=$("custChips");box.innerHTML="";
+ var seen={},names=[];
+ loadHist().forEach(function(s){if(s.customer&&!seen[s.customer]){seen[s.customer]=1;names.push(s.customer)}});
+ names.slice(0,6).forEach(function(n){
+  var b=document.createElement("button");b.textContent=n;
+  b.onclick=function(){$("customer").value=n;render()};
+  box.appendChild(b);
+ });
+}
+function calc(){
+ var price=Number($("price").value)||0,qty=Math.max(1,Number($("qty").value)||1);
+ var base=price*qty,addTotal=0,parts=[];
+ if(qty>1)parts.push("基础价 ¥"+fmt(price)+" × "+qty);
+ ADDON_DEFS.forEach(function(a){
+  var n=Number($("addon_"+a.key).value)||0,amt=n*a.rate;
+  $("amt_"+a.key).textContent="¥"+fmt(amt);
+  if(n>0){addTotal+=amt;parts.push(a.name+" "+n+a.unit+" ¥"+fmt(amt))}
+ });
+ return{price:price,qty:qty,base:base,addTotal:addTotal,total:base+addTotal,parts:parts};
+}
+function state(){
+ var c=calc();
+ return{type:curType,company:$("company").value.trim(),customer:$("customer").value.trim(),
+  useDate:$("useDate").value,car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
+  price:$("price").value,qty:c.qty,unit:$("unit").value.trim(),invoice:$("invoice").value.trim(),
+  validDays:$("validDays").value,note:$("note").value.trim(),contact:$("contact").value.trim(),phone:$("phone").value.trim(),
+  addons:ADDON_DEFS.map(function(a){return{key:a.key,name:a.name,unit:a.unit,rate:a.rate,n:Number($("addon_"+a.key).value)||0}}),
+  total:c.total,rows:JSON.parse(JSON.stringify(rows)),qno:qno,date:today()};
+}
+function secHtml(name,arr){
+ var items=arr.filter(function(s){return s.trim()});
+ if(!items.length)return"";
+ return '<div class="sec"><h3>'+name+'</h3><ul>'+items.map(function(s){return"<li>· "+esc(s)+"</li>"}).join("")+"</ul></div>";
+}
+var draftTimer=null;
+function render(){
+ var s=state(),c=calc();
+ document.querySelectorAll("#typeBtns button").forEach(function(b){b.classList.toggle("on",b.dataset.type===curType)});
+ document.querySelectorAll("#coChips button").forEach(function(b){b.classList.toggle("on",b.dataset.co===s.company)});
+ $("topCo").textContent=(s.company||"租车")+" · 报价工具";
+ $("btnCall").href="tel:"+s.phone.replace(/[^0-9+]/g,"");
+ $("totalVal").innerHTML="¥"+fmt(c.total)+(c.qty>1||c.addTotal>0?"":' <small>'+esc(s.unit)+"</small>");
+ $("totalBreak").textContent=c.parts.length?("算法："+c.parts.join(" ＋ ")+" ＝ ¥"+fmt(c.total)):"";
+ var sub=[s.customer?("客户："+s.customer):"",s.useDate?("用车日期："+s.useDate):"",s.car,s.route].filter(Boolean).join("　·　");
+ $("sheet").innerHTML=
+  '<div class="sheetHead"><div class="co">'+esc(s.company||"租车公司")+'</div>'+
+  '<div class="meta">商业报价单　单号 '+esc(s.qno)+'　日期 '+esc(s.date)+'　有效期 '+esc(s.validDays||"15")+' 天</div></div>'+
+  '<div class="sheetTitle">'+esc(s.title||"用车服务报价")+'</div>'+
+  (sub?'<div class="sheetSub">'+esc(sub)+'</div>':"")+
+  '<div class="priceBar"><div class="lab">'+esc(s.invoice||"报价")+(c.parts.length?'<br>'+esc(c.parts.join(" ＋ ")):"")+'</div>'+
+  '<div class="val">¥ '+fmt(c.total)+'</div></div>'+
+  secHtml("01 服务标准",s.rows.standard)+secHtml("02 额外收费",s.rows.extra)+secHtml("03 客户承担费用",s.rows.pay)+
+  (s.note?'<div class="sec"><h3>备注</h3><ul><li>· '+esc(s.note)+'</li></ul></div>':"")+
+  '<div class="foot">联系人：<b>'+esc(s.contact)+'</b>　<a href="tel:'+esc(s.phone)+'">'+esc(s.phone)+'</a><br>'+esc(s.company)+'</div>';
+ clearTimeout(draftTimer);
+ draftTimer=setTimeout(function(){
+  try{localStorage.setItem("quoteDraft",JSON.stringify(s));
+      localStorage.setItem("quoteSettings",JSON.stringify({company:s.company,contact:s.contact,phone:s.phone}))}catch(e){}
+ },300);
+}
+["customer","useDate","car","route","title","price","qty","unit","invoice","validDays","note","company","contact","phone"].forEach(function(id){
+ $(id).addEventListener("input",render);$(id).addEventListener("change",render);
+});
+$("qtyMinus").onclick=function(){$("qty").value=Math.max(1,(Number($("qty").value)||1)-1);render()};
+$("qtyPlus").onclick=function(){$("qty").value=(Number($("qty").value)||1)+1;render()};
+document.querySelectorAll("#coChips button").forEach(function(b){
+ b.onclick=function(){$("company").value=b.dataset.co;render();toast("公司名已换成「"+b.dataset.co+"」，已记住")};
+});
+
+/* 复制微信文本 */
+function quoteText(){
+ var s=state(),c=calc(),L=[];
+ L.push("【"+(s.company||"租车")+" · 商业报价单】");
+ L.push(s.title||"用车服务报价");
+ if(s.customer)L.push("客户："+s.customer);
+ if(s.useDate)L.push("用车日期："+s.useDate);
+ if(s.car)L.push("车型："+s.car);
+ if(s.route)L.push("路线/地区："+s.route);
+ L.push("💰 总价：¥"+fmt(c.total)+"（基础价 ¥"+fmt(c.price)+" "+s.unit+(c.qty>1?" × "+c.qty:"")+"，"+(s.invoice||"")+"）");
+ if(c.parts.length>1||c.addTotal>0)L.push("算法："+c.parts.join(" ＋ "));
+ [["01 服务标准",s.rows.standard],["02 额外收费",s.rows.extra],["03 客户承担费用",s.rows.pay]].forEach(function(p){
+  var items=p[1].filter(function(x){return x.trim()});
+  if(items.length){L.push("");L.push(p[0]);items.forEach(function(x){L.push("· "+x)})}
+ });
+ if(s.note)L.push("备注："+s.note);
+ L.push("");L.push("报价日期："+s.date+"，有效期 "+(s.validDays||15)+" 天");
+ L.push("联系人："+s.contact+" "+s.phone);
+ return L.join("\n");
+}
+function copyText(){
+ var txt=quoteText();
+ function done(){toast("✅ 已复制，去微信粘贴发送就行")}
+ function fallback(){
+  var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";ta.style.fontSize="16px";
+  document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,txt.length);
+  try{if(document.execCommand("copy"))done();else toast("复制失败，长按预览文字手动复制")}catch(e){toast("复制失败，长按预览文字手动复制")}
+  document.body.removeChild(ta);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback();
+}
+$("btnCopy").onclick=copyText;
+
+/* 生成竖版图片并分享/下载 */
+function buildCanvas(){
+ var s=state(),c=calc(),W=1080,pad=72,lines=[];
+ function add(text,size,bold,color,gap){lines.push({text:text,size:size,bold:!!bold,color:color||"#2b2118",gap:gap||14})}
+ add(s.company||"租车公司",54,true,"#3a2a1e",6);
+ add("商业报价单　单号 "+s.qno+"　"+s.date,28,false,"#7a6a5c",30);
+ add(s.title||"用车服务报价",44,true,"#2b2118",10);
+ var sub=[s.customer?("客户："+s.customer):"",s.useDate?("用车日期："+s.useDate):"",s.car,s.route].filter(Boolean).join("　·　");
+ if(sub)add(sub,30,false,"#7a6a5c",26);
+ lines.push({price:true});
+ [["01 服务标准",s.rows.standard],["02 额外收费",s.rows.extra],["03 客户承担费用",s.rows.pay]].forEach(function(p){
+  var items=p[1].filter(function(x){return x.trim()});
+  if(!items.length)return;
+  add(p[0],34,true,"#a34a2b",12);
+  items.forEach(function(x){add("· "+x,31,false,"#3d3226",10)});
+  add("",10,false,"#fff",16);
+ });
+ if(s.note)add("备注："+s.note,30,false,"#3d3226",20);
+ add("联系人："+s.contact+"　"+s.phone,32,true,"#3a2a1e",6);
+ add("报价有效期 "+(s.validDays||15)+" 天",28,false,"#7a6a5c",0);
+ var cv=document.createElement("canvas"),ctx=cv.getContext("2d");
+ function wrapText(text,maxW){
+  var out=[],cur="";
+  for(var i=0;i<text.length;i++){if(ctx.measureText(cur+text[i]).width>maxW&&cur){out.push(cur);cur=text[i]}else cur+=text[i]}
+  if(cur)out.push(cur);return out.length?out:[""];
+ }
+ var H=pad;
+ var rendered=lines.map(function(l){
+  if(l.price){H+=140+34;return{price:true}}
+  ctx.font=(l.bold?"700 ":"400 ")+l.size+"px sans-serif";
+  var parts=wrapText(l.text,W-pad*2);
+  H+=parts.length*(l.size*1.35)+l.gap;
+  return{parts:parts,l:l};
+ });
+ H+=pad-20;cv.width=W;cv.height=H;
+ ctx.fillStyle="#fffdf8";ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#c25e3a";ctx.fillRect(0,0,W,14);
+ var y=pad;
+ rendered.forEach(function(r){
+  if(r.price){
+   ctx.fillStyle="#c25e3a";ctx.beginPath();
+   if(ctx.roundRect)ctx.roundRect(pad,y,W-pad*2,140,18);else ctx.rect(pad,y,W-pad*2,140);
+   ctx.fill();
+   ctx.fillStyle="#ffe3d3";ctx.font="400 29px sans-serif";if(ctx.measureText(s.invoice||"").width>W-pad*2-330)ctx.font="400 24px sans-serif";ctx.textBaseline="middle";
+   ctx.fillText(s.invoice||"报价",pad+36,y+44);
+   if(c.parts.length)ctx.fillText(c.parts.join(" ＋ "),pad+36,y+96);
+   ctx.fillStyle="#ffffff";ctx.font="800 60px sans-serif";ctx.textAlign="right";
+   ctx.fillText("¥ "+fmt(c.total),W-pad-36,y+70);
+   ctx.textAlign="left";y+=140+34;return;
+  }
+  ctx.font=(r.l.bold?"700 ":"400 ")+r.l.size+"px sans-serif";
+  ctx.fillStyle=r.l.color;ctx.textBaseline="top";
+  r.parts.forEach(function(p){ctx.fillText(p,pad,y);y+=r.l.size*1.35});
+  y+=r.l.gap;
+ });
+ return cv;
+}
+var imgBusy=false,lastImg={blob:null,name:"",url:""};
+function dataUrlToBlob(u){var parts=u.split(","),mime=parts[0].match(/:(.*?);/)[1],bin=atob(parts[1]),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
+function saveImage(){
+ if(imgBusy)return;imgBusy=true;
+ var b1=$("btnImage"),b2=$("btnImage2"),o1=b1.textContent,o2=b2.textContent;
+ b1.disabled=b2.disabled=true;b1.textContent="生成中…";b2.textContent="生成中…";toast("正在生成图片…");
+ setTimeout(function(){
+  try{
+   var s=state(),cv=buildCanvas();
+   lastImg.name=(s.company||"租车")+"-报价单-"+(s.customer||"客户")+"-"+s.date.replace(/-/g,"")+".png";
+   lastImg.blob=dataUrlToBlob(cv.toDataURL("image/png"));
+   if(lastImg.url)URL.revokeObjectURL(lastImg.url);
+   lastImg.url=URL.createObjectURL(lastImg.blob);
+   $("imgPreview").src=lastImg.url;
+   $("imgModal").classList.add("show");
+   document.body.style.overflow="hidden";
+  }catch(e){toast("生成图片失败，改用绿色按钮复制文本")}
+  imgBusy=false;b1.disabled=b2.disabled=false;b1.textContent=o1;b2.textContent=o2;
+ },30);
+}
+$("btnShareImg").onclick=function(){
+ if(!lastImg.blob)return;
+ try{
+  var file=new File([lastImg.blob],lastImg.name,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:"报价单"}).then(function(){toast("✅ 已分享")},function(e){
+    if(e&&e.name==="AbortError")return;
+    toast("分享没成功，长按图片保存到相册");
+   });return;
+  }
+ }catch(e){}
+ var a=document.createElement("a");a.href=lastImg.url;a.download=lastImg.name;
+ document.body.appendChild(a);a.click();a.remove();
+ toast("如未下载，长按图片保存到相册");
+};
+$("btnCloseImg").onclick=function(){$("imgModal").classList.remove("show");document.body.style.overflow=""};
+$("imgModal").addEventListener("click",function(e){if(e.target===this)$("btnCloseImg").click()});
+$("btnImage").onclick=saveImage;$("btnImage2").onclick=saveImage;
+$("btnPrint").onclick=function(){window.print()};
+
+/* 历史记录 */
+function loadHist(){try{return JSON.parse(localStorage.getItem("quoteHistory")||"[]")}catch(e){return[]}}
+function saveHist(){
+ var s=state();
+ if(s.price===""||Number(s.price)===0){toast("先填价格再存记录");$("price").focus();return}
+ var h=loadHist();h.unshift(s);h=h.slice(0,50);
+ try{localStorage.setItem("quoteHistory",JSON.stringify(h))}catch(e){}
+ renderHist();renderCustChips();toast("✅ 已存入历史记录");
+}
+$("btnSave").onclick=saveHist;$("btnSave2").onclick=saveHist;
+function applyState(s){
+ curType=(s.type==="airport"?"hongqiao":(s.type||"custom")); if(!PRESETS[curType])curType="custom";
+ $("company").value=s.company||"";$("customer").value=s.customer||"";$("useDate").value=s.useDate||"";
+ $("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
+ $("price").value=s.price;$("qty").value=s.qty||1;$("unit").value=s.unit||"元";
+ $("invoice").value=s.invoice||"";$("validDays").value=s.validDays||15;$("note").value=s.note||"";
+ $("contact").value=s.contact||"";$("phone").value=s.phone||"";
+ (s.addons||[]).forEach(function(a){var el=$("addon_"+a.key);if(el)el.value=a.n||0});
+ rows=JSON.parse(JSON.stringify(s.rows||{standard:[],extra:[],pay:[]}));
+ qno=quoteNo();renderPriceChips();render();
+}
+function renderHist(){
+ var h=loadHist(),box=$("history");
+ if(!h.length){box.innerHTML='<p class="hint">还没有记录。报价后点「存入历史记录」。</p>';return}
+ box.innerHTML="";
+ h.forEach(function(s,i){
+  var div=document.createElement("div");div.className="histItem";
+  div.innerHTML='<div><div class="t">'+esc(s.customer||s.title||"报价")+'　¥'+esc(fmt(s.total!=null?s.total:s.price))+'</div><div class="s">'+esc(s.date)+'　'+esc(s.title)+'</div></div>';
+  var load=document.createElement("button");load.textContent="调出来";
+  load.onclick=function(){applyState(s);window.scrollTo({top:0,behavior:"smooth"});toast("已调出，改完就能发")};
+  var del=document.createElement("button");del.textContent="删除";del.className="delH";
+  del.onclick=function(){
+   if(!confirm("确定删掉这条记录吗？"))return;
+   var hh=loadHist();hh.splice(i,1);
+   try{localStorage.setItem("quoteHistory",JSON.stringify(hh))}catch(e){}
+   renderHist();renderCustChips();toast("已删除");
+  };
+  div.appendChild(load);div.appendChild(del);box.appendChild(div);
+ });
+}
+
+/* 初始化：恢复草稿，否则包月预设 */
+(function init(){
+ var restored=false;
+ try{
+  var draft=JSON.parse(localStorage.getItem("quoteDraft")||"null");
+  if(draft&&draft.title){applyState(draft);restored=true}
+ }catch(e){}
+ if(!restored)applyPreset("monthly");
+ renderHist();renderCustChips();
+ if(restored)toast("已恢复上次没发完的草稿");
+})();
+</script>
+</body>
+</html>
