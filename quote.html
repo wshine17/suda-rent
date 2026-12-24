@@ -32,11 +32,6 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .chips button{min-height:50px;padding:8px 16px;font-size:17px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;color:var(--ink)}
 .chips button.on{border-color:var(--terra);background:#fbeee6;color:var(--terra-d)}
-.addon{display:grid;grid-template-columns:1fr 92px 84px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e6d6}
-.addon .nm{font-size:17px;font-weight:600}
-.addon .nm small{display:block;font-weight:400;color:var(--mut);font-size:14px}
-.addon input{text-align:center;padding:10px 6px;font-size:19px}
-.addon .amt{text-align:right;font-weight:800;color:var(--terra-d);font-size:18px;white-space:nowrap}
 .stepper{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center}
 .stepper button{min-height:50px;font-size:24px;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--terra-d)}
 .stepper input{min-height:50px}
@@ -109,99 +104,86 @@ button[disabled]{opacity:.55}
   </div>
 
   <div class="card">
-    <h2><span class="n">2</span>填客户和日期</h2>
-    <label>联系客户姓名（可不填）</label>
-    <input id="customer" placeholder="例如：加藤" autocomplete="off">
-    <div class="chips" id="custChips"></div>
-    <div class="grid2">
-      <div><label>类型</label><select id="tripKind"><option>接机</option><option selected>送机</option><option>包车</option></select></div>
-      <div><label>单程 / 往返</label><select id="tripType"><option selected>单程</option><option>往返</option></select></div>
-    </div>
+    <h2><span class="n">2</span>填派车信息</h2>
     <div class="grid2">
       <div><label>用车日期</label><input id="useDate" type="date"></div>
       <div><label>出发时间</label><input id="useTime" type="time"></div>
+    </div>
+    <div class="grid2">
+      <div><label>航班号 / 动车号</label><input id="flightNo" placeholder="例如：MU530" autocomplete="off"></div>
+      <div><label>接机举牌</label><input id="pickupSign" placeholder="例如：川村" autocomplete="off"></div>
     </div>
     <label>上车地点</label>
     <input id="fromPlace" placeholder="例如：晓风印月东门" autocomplete="off">
     <label>下车地点</label>
     <input id="toPlace" value="虹桥机场" autocomplete="off">
     <div class="grid2">
-      <div><label>车型</label><input id="car" value="别克商务车"></div>
-      <div><label>经由路线（可不填）</label><input id="viaRoute" placeholder="例如：崇启大桥" autocomplete="off"></div>
+      <div><label>联系客户姓名</label><input id="customer" placeholder="客户姓名" autocomplete="off"></div>
+      <div><label>联系客户电话</label><input id="clientPhone" type="tel" placeholder="客户电话" autocomplete="off"></div>
     </div>
-    <label>联系客户电话（可不填）</label>
-    <input id="clientPhone" type="tel" placeholder="例如：15162770010" autocomplete="off">
+    <div class="chips" id="custChips"></div>
     <div class="grid2">
-      <div><label>出行人姓名（可不填）</label><input id="travelerName" placeholder="出行人姓名" autocomplete="off"></div>
-      <div><label>出行人电话（可不填）</label><input id="travelerPhone" type="tel" placeholder="出行人电话" autocomplete="off"></div>
+      <div><label>出行人姓名</label><input id="travelerName" placeholder="出行人姓名" autocomplete="off"></div>
+      <div><label>出行人电话</label><input id="travelerPhone" type="tel" placeholder="出行人电话" autocomplete="off"></div>
     </div>
-    <label>行程说明（可不填，多段行程写这里）</label>
-    <input id="itinerary" placeholder="例如：客户开个会，送虹桥机场" autocomplete="off">
-    <label>服务地区 / 路线</label>
-    <input id="route" value="南通 → 虹桥机场">
-    <label>报价标题</label>
-    <input id="title" value="南通 → 虹桥机场接送（单程）">
     <div class="grid2">
-      <div><label>航班号 / 动车号（可不填）</label><input id="flightNo" placeholder="例如：MU244、G1234" autocomplete="off"></div>
-      <div><label>接机举牌（可不填）</label><input id="pickupSign" placeholder="例如：川村" autocomplete="off"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2><span class="n">3</span>价格（自动算总价）</h2>
-    <div class="grid2">
-      <div><label>基础价（元）</label><input id="price" type="number" inputmode="numeric" value="600"></div>
-      <div><label>单位</label><input id="unit" value="元/趟"></div>
+      <div><label>价格（元）</label><input id="price" type="number" inputmode="numeric" value="600"></div>
+      <div><label>数量（几趟 / 几天）</label>
+        <div class="stepper">
+          <button type="button" id="qtyMinus">−</button>
+          <input id="qty" type="number" inputmode="numeric" value="1" style="text-align:center">
+          <button type="button" id="qtyPlus">＋</button>
+        </div>
+      </div>
     </div>
     <div class="chips" id="priceChips"><button type="button">¥550</button><button type="button">¥600</button><button type="button">¥650</button><button type="button">¥700</button></div>
-    <label>数量（几趟 / 几天）</label>
-    <div class="stepper">
-      <button type="button" id="qtyMinus">−</button>
-      <input id="qty" type="number" inputmode="numeric" value="1" style="text-align:center">
-      <button type="button" id="qtyPlus">＋</button>
-    </div>
-    <label>加收项（填数量，没有就填 0）</label>
-    <div id="addons">
-      <div class="addon"><div class="nm">超时加班<small>20 元/小时</small></div><input type="number" inputmode="numeric" value="0" id="addon_overtime" aria-label="超时加班数量"><div class="amt" id="amt_overtime">¥0</div></div>
-      <div class="addon"><div class="nm">超里程<small>3 元/公里</small></div><input type="number" inputmode="numeric" value="0" id="addon_overkm" aria-label="超里程数量"><div class="amt" id="amt_overkm">¥0</div></div>
-      <div class="addon"><div class="nm">司机午餐补贴<small>30 元/餐</small></div><input type="number" inputmode="numeric" value="0" id="addon_lunch" aria-label="司机午餐补贴数量"><div class="amt" id="amt_lunch">¥0</div></div>
-    </div>
-    <div class="grid2">
-      <div><label>发票</label><input id="invoice" value="可开具发票 · 支持对公转账"></div>
-      <div><label>报价有效期（天）</label><input id="validDays" type="number" inputmode="numeric" value="15"></div>
-    </div>
-    <label>备注（可不填）</label>
-    <input id="note" placeholder="例如：需提前一天预约">
-    <div class="totalBar"><div class="lab">总价（自动算）</div><div class="val" id="totalVal">¥600</div></div>
+    <div class="totalBar"><div class="lab">总价</div><div class="val" id="totalVal">¥600</div></div>
     <p class="hint" id="totalBreak"></p>
   </div>
 
   <div class="card">
-    <h2><span class="n">4</span>公司名称和电话</h2>
+    <h2>司机、路线和公司</h2>
+    <div class="grid2">
+      <div><label>类型</label><select id="tripKind"><option>接机</option><option selected>送机</option><option>包车</option></select></div>
+      <div><label>单程 / 往返</label><select id="tripType"><option selected>单程</option><option>往返</option></select></div>
+    </div>
+    <div class="grid2">
+      <div><label>车型</label><input id="car" value="别克商务车"></div>
+      <div><label>经由路线</label><input id="viaRoute" placeholder="例如：崇启大桥" autocomplete="off"></div>
+    </div>
+    <label>行程说明（多段行程写这里）</label>
+    <input id="itinerary" placeholder="例如：客户开个会，送虹桥机场" autocomplete="off">
+    <label>备注</label>
+    <input id="note" placeholder="例如：公司业务 服务好">
+    <div class="grid2">
+      <div><label>牌照类型</label><select id="plateType"><option value="">不填</option><option>沪牌</option><option>苏牌</option></select></div>
+      <div><label>车牌号</label><input id="plateNo" placeholder="车牌号" autocomplete="off"></div>
+    </div>
+    <div class="grid2">
+      <div><label>驾驶员姓名</label><input id="driverName" placeholder="驾驶员姓名" autocomplete="off"></div>
+      <div><label>驾驶员电话</label><input id="driverPhone" type="tel" placeholder="驾驶员电话" autocomplete="off"></div>
+    </div>
     <label>公司名称（可修改，改了会记住）</label>
     <input id="company" value="速达车队">
     <div class="grid2">
       <div><label>联系人</label><input id="contact" value="吴松林"></div>
       <div><label>电话</label><input id="phone" type="tel" value="13606291448"></div>
     </div>
-    <p class="hint">改一次就记住。草稿也会自动保存，关掉再打开还在。</p>
-  </div>
-
-  <div class="card">
-    <h2><span class="n">5</span>司机和车辆（填一次记住）</h2>
+    <label>服务地区 / 路线</label>
+    <input id="route" value="南通 → 虹桥机场">
+    <label>报价标题</label>
+    <input id="title" value="南通 → 虹桥机场接送（单程）">
     <div class="grid2">
-      <div><label>牌照类型</label><select id="plateType"><option value="">不填</option><option>沪牌</option><option>苏牌</option></select></div>
-      <div><label>车牌号（可不填）</label><input id="plateNo" placeholder="车牌号" autocomplete="off"></div>
+      <div><label>单位</label><input id="unit" value="元/趟"></div>
+      <div><label>报价有效期（天）</label><input id="validDays" type="number" inputmode="numeric" value="15"></div>
     </div>
-    <div class="grid2">
-      <div><label>驾驶员姓名（可不填）</label><input id="driverName" placeholder="驾驶员姓名" autocomplete="off"></div>
-      <div><label>驾驶员电话（可不填）</label><input id="driverPhone" type="tel" placeholder="驾驶员电话" autocomplete="off"></div>
-    </div>
-    <p class="hint">司机和车牌填一次就记住，下次打开自动带出。</p>
+    <label>发票</label>
+    <input id="invoice" value="可开具发票 · 支持对公转账">
+    <p class="hint">司机、车牌、公司名填一次就记住；草稿自动保存，关掉再打开还在。</p>
   </div>
 
   <div class="card" id="sheetCard" style="padding:12px">
-    <h2 class="noPrint" style="padding:4px 4px 0"><span class="n">6</span>派车单预览</h2>
+    <h2 class="noPrint" style="padding:4px 4px 0"><span class="n">3</span>派车单预览</h2>
     <div id="sheet"><div class="sheetHead"><div class="co">速达车队</div><div class="meta">商业报价单</div></div><div class="sheetTitle">南通 → 虹桥机场接送（单程）</div><div class="priceBar"><div class="lab">可开具发票 · 支持对公转账</div><div class="val">¥ 600</div></div><div class="foot">联系人：<b>吴松林</b>　<a href="tel:13606291448">13606291448</a></div></div>
     <div class="bigBtns noPrint">
       <button id="btnImage">🖼 生成图片分享</button>
@@ -229,11 +211,6 @@ button[disabled]{opacity:.55}
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var ADDON_DEFS=[
- {key:"overtime",name:"超时加班",unit:"小时",rate:20},
- {key:"overkm",name:"超里程",unit:"公里",rate:3},
- {key:"lunch",name:"司机午餐补贴",unit:"餐",rate:30}
-];
 var PRESETS={
  nt_hq:{name:"南通→虹桥机场",kind:"送机",from:"",to:"虹桥机场",sub:"600 元全包",title:"南通 → 虹桥机场接送（单程）",route:"南通 → 虹桥机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
@@ -256,7 +233,7 @@ var PRESETS={
  xingdong:{name:"兴东机场接送",kind:"接机",from:"兴东机场",to:"南通市区",sub:"价格自己填",title:"南通兴东机场接送",route:"南通市区 ⇄ 兴东机场",price:"",unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[150,200,250,300],
   standard:["专车接送，提前预约","航班延误免费等待（以沟通为准）"],extra:["超出市区范围另行计价"],pay:["停车费以实际发生为准（可谈全包）"]},
  day:{name:"市内包天",kind:"包车",from:"南通市区",to:"",sub:"价格自己填",title:"南通市内包天用车",route:"南通市区",price:"",unit:"元/天",invoice:"可开具发票 · 支持对公转账",prices:[800,1000,1200,1500],
-  standard:["包天服务，含司机、油费","服务时长与里程以沟通确认为准"],extra:["超时、超里程另行计价"],pay:["高速费、停车费由客户承担"]},
+  standard:["包天服务，含司机、油费","服务时长与里程以沟通确认为准"],extra:["超出约定范围另行计价"],pay:["高速费、停车费由客户承担"]},
  custom:{name:"自定义",kind:"包车",from:"",to:"",sub:"自己写",title:"用车服务报价",route:"",price:"",unit:"元",invoice:"可开具发票 · 支持对公转账",prices:[600,800,1000],
   standard:["服务内容以沟通确认为准"],extra:[],pay:[]}
 };
@@ -268,8 +245,6 @@ function quoteNo(){var d=new Date();return "Q"+d.getFullYear()+String(d.getMonth
 var qno=quoteNo();
 var toastTimer=null;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 
-/* 加收项行（静态HTML，JS只绑定） */
-ADDON_DEFS.forEach(function(a){$("addon_"+a.key).addEventListener("input",render)});
 /* 类型按钮（静态HTML，JS只绑定） */
 document.querySelectorAll("#typeBtns button").forEach(function(b){
  b.onclick=function(){applyPreset(b.dataset.type)};
@@ -277,7 +252,7 @@ document.querySelectorAll("#typeBtns button").forEach(function(b){
 function applyPreset(k){
  curType=k;var p=PRESETS[k];
  $("title").value=p.title;$("route").value=p.route;$("tripKind").value=p.kind||"包车";$("fromPlace").value=p.from||"";$("toPlace").value=p.to||"";$("tripType").value="单程";$("price").value=p.price;$("unit").value=p.unit;$("invoice").value=p.invoice;
- $("qty").value=1;ADDON_DEFS.forEach(function(a){$("addon_"+a.key).value=0});
+ $("qty").value=1;
  rows={standard:p.standard.slice(),extra:p.extra.slice(),pay:p.pay.slice()};
  qno=quoteNo();renderPriceChips();render();
  if(p.price===""){$("price").focus();toast("填上价格就行")}
@@ -302,14 +277,9 @@ function renderCustChips(){
 }
 function calc(){
  var price=Number($("price").value)||0,qty=Math.max(1,Number($("qty").value)||1);
- var base=price*qty,addTotal=0,parts=[];
+ var base=price*qty,parts=[];
  if(qty>1)parts.push("基础价 ¥"+fmt(price)+" × "+qty);
- ADDON_DEFS.forEach(function(a){
-  var n=Number($("addon_"+a.key).value)||0,amt=n*a.rate;
-  $("amt_"+a.key).textContent="¥"+fmt(amt);
-  if(n>0){addTotal+=amt;parts.push(a.name+" "+n+a.unit+" ¥"+fmt(amt))}
- });
- return{price:price,qty:qty,base:base,addTotal:addTotal,total:base+addTotal,parts:parts};
+ return{price:price,qty:qty,base:base,total:base,parts:parts};
 }
 function state(){
  var c=calc();
@@ -317,7 +287,6 @@ function state(){
   useDate:$("useDate").value,useTime:$("useTime").value,tripKind:$("tripKind").value,tripType:$("tripType").value,fromPlace:$("fromPlace").value.trim(),toPlace:$("toPlace").value.trim(),viaRoute:$("viaRoute").value.trim(),clientPhone:$("clientPhone").value.trim(),travelerName:$("travelerName").value.trim(),travelerPhone:$("travelerPhone").value.trim(),itinerary:$("itinerary").value.trim(),plateType:$("plateType").value,plateNo:$("plateNo").value.trim(),driverName:$("driverName").value.trim(),driverPhone:$("driverPhone").value.trim(),flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
   price:$("price").value,qty:c.qty,unit:$("unit").value.trim(),invoice:$("invoice").value.trim(),
   validDays:$("validDays").value,note:$("note").value.trim(),contact:$("contact").value.trim(),phone:$("phone").value.trim(),
-  addons:ADDON_DEFS.map(function(a){return{key:a.key,name:a.name,unit:a.unit,rate:a.rate,n:Number($("addon_"+a.key).value)||0}}),
   total:c.total,rows:JSON.parse(JSON.stringify(rows)),qno:qno,date:today()};
 }
 function secHtml(name,arr){
@@ -331,7 +300,7 @@ function render(){
  document.querySelectorAll("#typeBtns button").forEach(function(b){b.classList.toggle("on",b.dataset.type===curType)});
  $("topCo").textContent=(s.company||"租车")+" · 报价工具";
  $("btnCall").href="tel:"+s.phone.replace(/[^0-9+]/g,"");
- $("totalVal").innerHTML="¥"+fmt(c.total)+(c.qty>1||c.addTotal>0?"":' <small>'+esc(s.unit)+"</small>");
+ $("totalVal").innerHTML="¥"+fmt(c.total)+(c.qty>1?"":' <small>'+esc(s.unit)+"</small>");
  $("totalBreak").textContent=c.parts.length?("算法："+c.parts.join(" ＋ ")+" ＝ ¥"+fmt(c.total)):"";
  var dl=dispatchLines();
  $("sheet").innerHTML=
@@ -503,7 +472,6 @@ function applyState(s){
  $("price").value=s.price;$("qty").value=s.qty||1;$("unit").value=s.unit||"元";
  $("invoice").value=s.invoice||"";$("validDays").value=s.validDays||15;$("note").value=s.note||"";
  $("contact").value=s.contact||"";$("phone").value=s.phone||"";
- (s.addons||[]).forEach(function(a){var el=$("addon_"+a.key);if(el)el.value=a.n||0});
  rows=JSON.parse(JSON.stringify(s.rows||{standard:[],extra:[],pay:[]}));
  qno=quoteNo();renderPriceChips();render();
 }
