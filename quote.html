@@ -95,9 +95,12 @@ button[disabled]{opacity:.55}
   <div class="card">
     <h2><span class="n">1</span>选报价类型</h2>
     <div class="types" id="typeBtns">
-      <button type="button" data-type="monthly" class="on">包月<small>11,200 元/月</small></button>
-      <button type="button" data-type="hongqiao">南通⇄虹桥机场<small>600 元全包</small></button>
-      <button type="button" data-type="pudong">南通⇄浦东机场<small>600 元全包</small></button>
+      <button type="button" data-type="nt_hq" class="on">南通→虹桥机场<small>600 元全包</small></button>
+      <button type="button" data-type="hq_nt">虹桥机场→南通<small>600 元全包</small></button>
+      <button type="button" data-type="nt_pd">南通→浦东机场<small>600 元全包</small></button>
+      <button type="button" data-type="pd_nt">浦东机场→南通<small>600 元全包</small></button>
+      <button type="button" data-type="nt_sh">南通市区→上海市区<small>600 元单程</small></button>
+      <button type="button" data-type="sh_nt">上海市区→南通市区<small>600 元单程</small></button>
       <button type="button" data-type="xingdong">兴东机场接送<small>价格自己填</small></button>
       <button type="button" data-type="day">市内包天<small>价格自己填</small></button>
       <button type="button" data-type="custom">自定义<small>自己写</small></button>
@@ -115,19 +118,19 @@ button[disabled]{opacity:.55}
       <div><label>车型</label><input id="car" value="别克 GL8（7座）"></div>
     </div>
     <label>服务地区 / 路线</label>
-    <input id="route" value="南通地区">
+    <input id="route" value="南通 → 虹桥机场">
     <label>报价标题</label>
-    <input id="title" value="别克 GL8 包月用车服务">
+    <input id="title" value="南通 → 虹桥机场接送（单程）">
   </div>
 
   <div class="card">
     <h2><span class="n">3</span>价格（自动算总价）</h2>
     <div class="grid2">
-      <div><label>基础价（元）</label><input id="price" type="number" inputmode="numeric" value="11200"></div>
-      <div><label>单位</label><input id="unit" value="元/月"></div>
+      <div><label>基础价（元）</label><input id="price" type="number" inputmode="numeric" value="600"></div>
+      <div><label>单位</label><input id="unit" value="元/趟"></div>
     </div>
-    <div class="chips" id="priceChips"><button type="button">¥10,000</button><button type="button">¥10,600</button><button type="button">¥11,200</button><button type="button">¥11,800</button></div>
-    <label>数量（几趟 / 几个月）</label>
+    <div class="chips" id="priceChips"><button type="button">¥550</button><button type="button">¥600</button><button type="button">¥650</button><button type="button">¥700</button></div>
+    <label>数量（几趟 / 几天）</label>
     <div class="stepper">
       <button type="button" id="qtyMinus">−</button>
       <input id="qty" type="number" inputmode="numeric" value="1" style="text-align:center">
@@ -137,16 +140,15 @@ button[disabled]{opacity:.55}
     <div id="addons">
       <div class="addon"><div class="nm">超时加班<small>20 元/小时</small></div><input type="number" inputmode="numeric" value="0" id="addon_overtime" aria-label="超时加班数量"><div class="amt" id="amt_overtime">¥0</div></div>
       <div class="addon"><div class="nm">超里程<small>3 元/公里</small></div><input type="number" inputmode="numeric" value="0" id="addon_overkm" aria-label="超里程数量"><div class="amt" id="amt_overkm">¥0</div></div>
-      <div class="addon"><div class="nm">出南通司机加收<small>100 元/次</small></div><input type="number" inputmode="numeric" value="0" id="addon_outcity" aria-label="出南通司机加收数量"><div class="amt" id="amt_outcity">¥0</div></div>
       <div class="addon"><div class="nm">司机午餐补贴<small>30 元/餐</small></div><input type="number" inputmode="numeric" value="0" id="addon_lunch" aria-label="司机午餐补贴数量"><div class="amt" id="amt_lunch">¥0</div></div>
     </div>
     <div class="grid2">
-      <div><label>发票</label><input id="invoice" value="含税 · 增值税普通发票"></div>
+      <div><label>发票</label><input id="invoice" value="可开具发票 · 支持对公转账"></div>
       <div><label>报价有效期（天）</label><input id="validDays" type="number" inputmode="numeric" value="15"></div>
     </div>
     <label>备注（可不填）</label>
     <input id="note" placeholder="例如：需提前一天预约">
-    <div class="totalBar"><div class="lab">总价（自动算）</div><div class="val" id="totalVal">¥11,200</div></div>
+    <div class="totalBar"><div class="lab">总价（自动算）</div><div class="val" id="totalVal">¥600</div></div>
     <p class="hint" id="totalBreak"></p>
   </div>
 
@@ -166,7 +168,7 @@ button[disabled]{opacity:.55}
 
   <div class="card" id="sheetCard" style="padding:12px">
     <h2 class="noPrint" style="padding:4px 4px 0"><span class="n">5</span>报价单预览</h2>
-    <div id="sheet"><div class="sheetHead"><div class="co">南通速达租车</div><div class="meta">商业报价单</div></div><div class="sheetTitle">别克 GL8 包月用车服务</div><div class="priceBar"><div class="lab">含税 · 增值税普通发票</div><div class="val">¥ 11,200</div></div><div class="foot">联系人：<b>吴松林</b>　<a href="tel:13606291448">13606291448</a></div></div>
+    <div id="sheet"><div class="sheetHead"><div class="co">南通速达租车</div><div class="meta">商业报价单</div></div><div class="sheetTitle">南通 → 虹桥机场接送（单程）</div><div class="priceBar"><div class="lab">可开具发票 · 支持对公转账</div><div class="val">¥ 600</div></div><div class="foot">联系人：<b>吴松林</b>　<a href="tel:13606291448">13606291448</a></div></div>
     <div class="bigBtns noPrint">
       <button id="btnImage">🖼 生成图片分享</button>
       <button id="btnPrint">🖨 打印 / 存 PDF</button>
@@ -196,28 +198,35 @@ var $=function(id){return document.getElementById(id)};
 var ADDON_DEFS=[
  {key:"overtime",name:"超时加班",unit:"小时",rate:20},
  {key:"overkm",name:"超里程",unit:"公里",rate:3},
- {key:"outcity",name:"出南通司机加收",unit:"次",rate:100},
  {key:"lunch",name:"司机午餐补贴",unit:"餐",rate:30}
 ];
 var PRESETS={
- monthly:{name:"包月",sub:"11,200 元/月",title:"别克 GL8 包月用车服务",route:"南通地区",price:11200,unit:"元/月",invoice:"含税 · 增值税普通发票",prices:[10000,10600,11200,11800],
-  standard:["每月服务 26 天","每日工作时间 07:30 – 17:30","每月包含里程 1,000 公里","专车专司机，含司机工资、油费、保险、保养"],
-  extra:["超时加班费：20 元/小时","超里程费：3 元/公里","车辆驶出南通市，司机工资加收 100 元/次"],
-  pay:["司机午餐未提供时，补贴 30 元/餐","高速费、停车费由客户承担","司机其他餐费、住宿费由客户承担"]},
- hongqiao:{name:"南通⇄虹桥机场",sub:"600 元全包",title:"南通 ⇄ 虹桥机场接送（单程）",route:"南通 ⇄ 虹桥机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ nt_hq:{name:"南通→虹桥机场",sub:"600 元全包",title:"南通 → 虹桥机场接送（单程）",route:"南通 → 虹桥机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
- pudong:{name:"南通⇄浦东机场",sub:"600 元全包",title:"南通 ⇄ 浦东机场接送（单程）",route:"南通 ⇄ 浦东机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ hq_nt:{name:"虹桥机场→南通",sub:"600 元全包",title:"虹桥机场 → 南通接送（单程）",route:"虹桥机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
+ nt_pd:{name:"南通→浦东机场",sub:"600 元全包",title:"南通 → 浦东机场接送（单程）",route:"南通 → 浦东机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+  standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
+  extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
+ pd_nt:{name:"浦东机场→南通",sub:"600 元全包",title:"浦东机场 → 南通接送（单程）",route:"浦东机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+  standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
+  extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
+ nt_sh:{name:"南通市区→上海市区",sub:"600 元单程",title:"南通市区 → 上海市区（单程）",route:"南通市区 → 上海市区",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+  standard:["单程价，含高速费","7 座商务车，可提供沪牌","24 小时运营，提前预约","市区内上门接送（具体地址以沟通为准）"],
+  extra:["夜间时段或节假日价格以沟通确认为准"],pay:["停车费以实际发生为准（可谈全包）"]},
+ sh_nt:{name:"上海市区→南通市区",sub:"600 元单程",title:"上海市区 → 南通市区（单程）",route:"上海市区 → 南通市区",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+  standard:["单程价，含高速费","7 座商务车，可提供沪牌","24 小时运营，提前预约","市区内上门接送（具体地址以沟通为准）"],
+  extra:["夜间时段或节假日价格以沟通确认为准"],pay:["停车费以实际发生为准（可谈全包）"]},
  xingdong:{name:"兴东机场接送",sub:"价格自己填",title:"南通兴东机场接送",route:"南通市区 ⇄ 兴东机场",price:"",unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[150,200,250,300],
   standard:["专车接送，提前预约","航班延误免费等待（以沟通为准）"],extra:["超出市区范围另行计价"],pay:["停车费以实际发生为准（可谈全包）"]},
  day:{name:"市内包天",sub:"价格自己填",title:"南通市内包天用车",route:"南通市区",price:"",unit:"元/天",invoice:"可开具发票 · 支持对公转账",prices:[800,1000,1200,1500],
   standard:["包天服务，含司机、油费","服务时长与里程以沟通确认为准"],extra:["超时、超里程另行计价"],pay:["高速费、停车费由客户承担"]},
- custom:{name:"自定义",sub:"自己写",title:"用车服务报价",route:"",price:"",unit:"元",invoice:"可开具发票 · 支持对公转账",prices:[600,1000,11200],
+ custom:{name:"自定义",sub:"自己写",title:"用车服务报价",route:"",price:"",unit:"元",invoice:"可开具发票 · 支持对公转账",prices:[600,800,1000],
   standard:["服务内容以沟通确认为准"],extra:[],pay:[]}
 };
-var curType="monthly",rows={standard:[],extra:[],pay:[]};
+var curType="nt_hq",rows={standard:[],extra:[],pay:[]};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmt(n){return Number(n||0).toLocaleString("zh-CN")}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -458,7 +467,7 @@ function saveHist(){
 }
 $("btnSave").onclick=saveHist;$("btnSave2").onclick=saveHist;
 function applyState(s){
- curType=(s.type==="airport"?"hongqiao":(s.type||"custom")); if(!PRESETS[curType])curType="custom";
+ curType=({airport:"nt_hq",hongqiao:"nt_hq",pudong:"nt_pd",monthly:"nt_hq"}[s.type]||s.type||"custom"); if(!PRESETS[curType])curType="custom";
  $("company").value=s.company||"";$("customer").value=s.customer||"";$("useDate").value=s.useDate||"";
  $("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
  $("price").value=s.price;$("qty").value=s.qty||1;$("unit").value=s.unit||"元";
@@ -488,14 +497,14 @@ function renderHist(){
  });
 }
 
-/* 初始化：恢复草稿，否则包月预设 */
+/* 初始化：恢复草稿，否则默认南通→虹桥 */
 (function init(){
  var restored=false;
  try{
   var draft=JSON.parse(localStorage.getItem("quoteDraft")||"null");
-  if(draft&&draft.title){applyState(draft);restored=true}
+  if(draft&&draft.title&&draft.type!=="monthly"){applyState(draft);restored=true}
  }catch(e){}
- if(!restored)applyPreset("monthly");
+ if(!restored)applyPreset("nt_hq");
  renderHist();renderCustChips();
  if(restored)toast("已恢复上次没发完的草稿");
 })();
