@@ -146,7 +146,7 @@ button[disabled]{opacity:.55}
   </div>
 
   <div class="card">
-    <h2>司机、路线和公司</h2>
+    <h2>车辆、路线和公司</h2>
     <div class="grid2">
       <div><label>类型</label><input type="hidden" id="tripKind" value="送机">
         <div class="seg" data-for="tripKind"><button type="button" data-val="接机">接机</button><button type="button" data-val="送机" class="on">送机</button><button type="button" data-val="包车">包车</button></div></div>
@@ -161,15 +161,10 @@ button[disabled]{opacity:.55}
     <input id="itinerary" placeholder="例如：客户开个会，送虹桥机场" autocomplete="off">
     <label>备注</label>
     <input id="note" placeholder="例如：公司业务 服务好">
-    <div class="grid2">
-      <div><label>牌照类型</label><input type="hidden" id="plateType" value="">
-        <div class="seg" data-for="plateType"><button type="button" data-val="沪牌">沪牌</button><button type="button" data-val="苏牌">苏牌</button><button type="button" data-val="" class="on">不填</button></div></div>
-      <div><label>车牌号</label><input id="plateNo" placeholder="车牌号" autocomplete="off"></div>
-    </div>
-    <div class="grid2">
-      <div><label>驾驶员姓名</label><input id="driverName" placeholder="驾驶员姓名" autocomplete="off"></div>
-      <div><label>驾驶员电话</label><input id="driverPhone" type="tel" placeholder="驾驶员电话" autocomplete="off"></div>
-    </div>
+    <label>牌照类型</label><input type="hidden" id="plateType" value="">
+    <div class="seg" data-for="plateType"><button type="button" data-val="沪牌">沪牌</button><button type="button" data-val="苏牌">苏牌</button><button type="button" data-val="" class="on">不填</button></div>
+    <label>车辆信息（整段粘贴进来就行，会原样排在派车单最后）</label>
+    <textarea id="vehicleInfo" rows="4" placeholder="把车辆信息整段粘贴在这里，例如：&#10;车型：别克商务车&#10;车牌号：沪XXX&#10;驾驶员：王师傅&#10;电话：138..." autocomplete="off"></textarea>
     <label>公司名称（可修改，改了会记住）</label>
     <input id="company" value="速达车队">
     <div class="grid2">
@@ -181,7 +176,7 @@ button[disabled]{opacity:.55}
     <input type="hidden" id="unit" value="元/趟">
     <input type="hidden" id="validDays" value="15">
     <input type="hidden" id="invoice" value="可开具发票 · 支持对公转账">
-    <p class="hint">司机、车牌、公司名填一次就记住；草稿自动保存，关掉再打开还在。</p>
+    <p class="hint">车辆信息、公司名填一次就记住；草稿自动保存，关掉再打开还在。</p>
   </div>
 
   <div class="card" id="sheetCard" style="padding:12px">
@@ -286,7 +281,7 @@ function calc(){
 function state(){
  var c=calc();
  return{type:curType,company:$("company").value.trim(),flightMode:$("flightMode").value,
-  useDate:$("useDate").value,useTime:$("useTime").value,tripKind:$("tripKind").value,tripType:$("tripType").value,fromPlace:$("fromPlace").value.trim(),toPlace:$("toPlace").value.trim(),viaRoute:$("viaRoute").value.trim(),travelerName:$("travelerName").value.trim(),travelerPhone:$("travelerPhone").value.trim(),itinerary:$("itinerary").value.trim(),plateType:$("plateType").value,plateNo:$("plateNo").value.trim(),driverName:$("driverName").value.trim(),driverPhone:$("driverPhone").value.trim(),flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
+  useDate:$("useDate").value,useTime:$("useTime").value,tripKind:$("tripKind").value,tripType:$("tripType").value,fromPlace:$("fromPlace").value.trim(),toPlace:$("toPlace").value.trim(),viaRoute:$("viaRoute").value.trim(),travelerName:$("travelerName").value.trim(),travelerPhone:$("travelerPhone").value.trim(),itinerary:$("itinerary").value.trim(),plateType:$("plateType").value,vehicleInfo:$("vehicleInfo").value.trim(),flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
   price:$("price").value,qty:c.qty,unit:$("unit").value.trim(),invoice:$("invoice").value.trim(),
   validDays:$("validDays").value,note:$("note").value.trim(),contact:$("contact").value.trim(),phone:$("phone").value.trim(),
   total:c.total,rows:JSON.parse(JSON.stringify(rows)),qno:qno,date:today()};
@@ -317,10 +312,10 @@ function render(){
  clearTimeout(draftTimer);
  draftTimer=setTimeout(function(){
   try{localStorage.setItem("quoteDraft",JSON.stringify(s));
-      localStorage.setItem("quoteSettings",JSON.stringify({company:s.company,contact:s.contact,phone:s.phone,plateType:s.plateType,plateNo:s.plateNo,driverName:s.driverName,driverPhone:s.driverPhone,car:s.car}))}catch(e){}
+      localStorage.setItem("quoteSettings",JSON.stringify({company:s.company,contact:s.contact,phone:s.phone,plateType:s.plateType,vehicleInfo:s.vehicleInfo,car:s.car}))}catch(e){}
  },300);
 }
-["useDate","useTime","fromPlace","toPlace","viaRoute","travelerName","travelerPhone","itinerary","plateType","plateNo","driverName","driverPhone","car","flightNo","pickupSign","price","qty","note","company","contact","phone"].forEach(function(id){
+["useDate","useTime","fromPlace","toPlace","viaRoute","travelerName","travelerPhone","itinerary","plateType","vehicleInfo","car","flightNo","pickupSign","price","qty","note","company","contact","phone"].forEach(function(id){
  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
 });
 $("qtyMinus").onclick=function(){$("qty").value=Math.max(1,(Number($("qty").value)||1)-1);render()};
@@ -370,17 +365,15 @@ function dispatchLines(){
  var price=c.total>0?("包车"+fmt(c.total)+"元"):"";
  var note=s.note?("（备注："+s.note+"）"):"";
  [price,note].forEach(function(x){if(x)L.push(x)});
+ var vlines=s.vehicleInfo?s.vehicleInfo.split(/\r?\n/).filter(function(x){return x.trim()}):[];
  if(traveler||note){
   L.push("——————————————-");
   [traveler,price,note].forEach(function(x){if(x)L.push(x)});
   L.push("——————————————-");
- }else if(s.plateNo||s.driverName||s.driverPhone){
+ }else if(vlines.length){
   L.push("——————————————-");
  }
- if(s.car)L.push("车    型："+s.car);
- if(s.plateNo)L.push("车牌号："+s.plateNo);
- if(s.driverName)L.push("驾驶员："+s.driverName);
- if(s.driverPhone)L.push("电    话："+s.driverPhone);
+ vlines.forEach(function(x){L.push(x)});
  return L;
 }
 function quoteText(){return dispatchLines().join(String.fromCharCode(10))}
@@ -497,10 +490,19 @@ function saveHist(){
  renderHist();renderCustChips();toast("✅ 已存入历史记录");
 }
 $("btnSave").onclick=saveHist;$("btnSave2").onclick=saveHist;
+function vehicleInfoFrom(s){
+ if(s.vehicleInfo)return s.vehicleInfo;
+ var v=[];
+ if(s.car&&(s.plateNo||s.driverName||s.driverPhone))v.push("车    型："+s.car);
+ if(s.plateNo)v.push("车牌号："+s.plateNo);
+ if(s.driverName)v.push("驾驶员："+s.driverName);
+ if(s.driverPhone)v.push("电    话："+s.driverPhone);
+ return v.join(String.fromCharCode(10));
+}
 function applyState(s){
  curType=({airport:"nt_hq",hongqiao:"nt_hq",pudong:"nt_pd",monthly:"nt_hq"}[s.type]||s.type||"custom"); if(!PRESETS[curType])curType="custom";
  $("company").value=s.company||"";$("useDate").value=s.useDate||"";
- $("useTime").value=s.useTime||"";$("tripKind").value=s.tripKind||"包车";$("tripType").value=s.tripType||"单程";$("fromPlace").value=s.fromPlace||"";$("toPlace").value=s.toPlace||"";$("viaRoute").value=s.viaRoute||"";$("travelerName").value=s.travelerName||s.customer||"";$("travelerPhone").value=s.travelerPhone||s.clientPhone||"";$("itinerary").value=s.itinerary||"";$("plateType").value=s.plateType||"";$("plateNo").value=s.plateNo||"";$("driverName").value=s.driverName||"";$("driverPhone").value=s.driverPhone||"";$("flightNo").value=s.flightNo||"";$("flightMode").value=s.flightMode||(/^[GDC]/i.test(s.flightNo||"")?"train":"flight");$("pickupSign").value=s.pickupSign||"";$("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
+ $("useTime").value=s.useTime||"";$("tripKind").value=s.tripKind||"包车";$("tripType").value=s.tripType||"单程";$("fromPlace").value=s.fromPlace||"";$("toPlace").value=s.toPlace||"";$("viaRoute").value=s.viaRoute||"";$("travelerName").value=s.travelerName||s.customer||"";$("travelerPhone").value=s.travelerPhone||s.clientPhone||"";$("itinerary").value=s.itinerary||"";$("plateType").value=s.plateType||"";$("vehicleInfo").value=vehicleInfoFrom(s);$("flightNo").value=s.flightNo||"";$("flightMode").value=s.flightMode||(/^[GDC]/i.test(s.flightNo||"")?"train":"flight");$("pickupSign").value=s.pickupSign||"";$("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
  $("price").value=s.price;$("qty").value=s.qty||1;$("unit").value=s.unit||"元";
  $("invoice").value=s.invoice||"";$("validDays").value=s.validDays||15;$("note").value=s.note||"";
  $("contact").value=s.contact||"";$("phone").value=s.phone||"";
@@ -544,7 +546,7 @@ function renderHist(){
   var draft=JSON.parse(localStorage.getItem("quoteDraft")||"null");
   if(draft&&draft.title&&draft.type!=="monthly"){applyState(draft);restored=true}
  }catch(e){}
- if(!restored){applyPreset("nt_hq");try{var st=JSON.parse(localStorage.getItem("quoteSettings")||"null");if(st){if(st.company)$("company").value=st.company;if(st.plateType)$("plateType").value=st.plateType;if(st.plateNo)$("plateNo").value=st.plateNo;if(st.driverName)$("driverName").value=st.driverName;if(st.driverPhone)$("driverPhone").value=st.driverPhone;if(st.car)$("car").value=st.car;render()}}catch(e){}}
+ if(!restored){applyPreset("nt_hq");try{var st=JSON.parse(localStorage.getItem("quoteSettings")||"null");if(st){if(st.company)$("company").value=st.company;if(st.plateType)$("plateType").value=st.plateType;var _v=vehicleInfoFrom(st);if(_v)$("vehicleInfo").value=_v;if(st.car)$("car").value=st.car;render()}}catch(e){}}
  renderHist();renderCustChips();
  if(restored)toast("已恢复上次没发完的草稿");
 })();
