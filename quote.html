@@ -88,7 +88,7 @@ button[disabled]{opacity:.55}
 <body>
 <div class="wrap">
   <div class="top">
-    <h1 id="topCo">南通速达租车 · 报价工具</h1>
+    <h1 id="topCo">速达车队 · 报价工具</h1>
     <p>选类型 → 填客户 → 点绿色按钮复制，发微信就行</p>
   </div>
 
@@ -110,13 +110,27 @@ button[disabled]{opacity:.55}
 
   <div class="card">
     <h2><span class="n">2</span>填客户和日期</h2>
-    <label>客户公司 / 姓名（可不填）</label>
-    <input id="customer" placeholder="例如：某某公司 张经理" autocomplete="off">
+    <label>联系客户姓名（可不填）</label>
+    <input id="customer" placeholder="例如：加藤" autocomplete="off">
     <div class="chips" id="custChips"></div>
-    <div class="stack">
-      <div><label>用车日期</label><input id="useDate" type="date"></div>
-      <div><label>车型</label><input id="car" value="别克 GL8（7座）"></div>
+    <div class="grid2">
+      <div><label>类型</label><select id="tripKind"><option>接机</option><option selected>送机</option><option>包车</option></select></div>
+      <div><label>单程 / 往返</label><select id="tripType"><option selected>单程</option><option>往返</option></select></div>
     </div>
+    <div class="grid2">
+      <div><label>用车日期</label><input id="useDate" type="date"></div>
+      <div><label>出发时间</label><input id="useTime" type="time"></div>
+    </div>
+    <label>上车地点</label>
+    <input id="fromPlace" placeholder="例如：晓风印月东门" autocomplete="off">
+    <label>下车地点</label>
+    <input id="toPlace" value="虹桥机场" autocomplete="off">
+    <div class="grid2">
+      <div><label>车型</label><input id="car" value="别克商务车"></div>
+      <div><label>经由路线（可不填）</label><input id="viaRoute" placeholder="例如：崇启大桥" autocomplete="off"></div>
+    </div>
+    <label>联系客户电话（可不填）</label>
+    <input id="clientPhone" type="tel" placeholder="例如：15162770010" autocomplete="off">
     <label>服务地区 / 路线</label>
     <input id="route" value="南通 → 虹桥机场">
     <label>报价标题</label>
@@ -158,11 +172,8 @@ button[disabled]{opacity:.55}
 
   <div class="card">
     <h2><span class="n">4</span>公司名称和电话</h2>
-    <div class="chips" id="coChips">
-      <button data-co="南通速达租车">南通速达租车</button>
-      <button data-co="速途租车">速途租车</button>
-    </div>
-    <input id="company" value="南通速达租车" style="margin-top:10px">
+    <label>公司名称（可修改，改了会记住）</label>
+    <input id="company" value="速达车队">
     <div class="grid2">
       <div><label>联系人</label><input id="contact" value="吴松林"></div>
       <div><label>电话</label><input id="phone" type="tel" value="13606291448"></div>
@@ -172,7 +183,7 @@ button[disabled]{opacity:.55}
 
   <div class="card" id="sheetCard" style="padding:12px">
     <h2 class="noPrint" style="padding:4px 4px 0"><span class="n">5</span>报价单预览</h2>
-    <div id="sheet"><div class="sheetHead"><div class="co">南通速达租车</div><div class="meta">商业报价单</div></div><div class="sheetTitle">南通 → 虹桥机场接送（单程）</div><div class="priceBar"><div class="lab">可开具发票 · 支持对公转账</div><div class="val">¥ 600</div></div><div class="foot">联系人：<b>吴松林</b>　<a href="tel:13606291448">13606291448</a></div></div>
+    <div id="sheet"><div class="sheetHead"><div class="co">速达车队</div><div class="meta">商业报价单</div></div><div class="sheetTitle">南通 → 虹桥机场接送（单程）</div><div class="priceBar"><div class="lab">可开具发票 · 支持对公转账</div><div class="val">¥ 600</div></div><div class="foot">联系人：<b>吴松林</b>　<a href="tel:13606291448">13606291448</a></div></div>
     <div class="bigBtns noPrint">
       <button id="btnImage">🖼 生成图片分享</button>
       <button id="btnPrint">🖨 打印 / 存 PDF</button>
@@ -205,29 +216,29 @@ var ADDON_DEFS=[
  {key:"lunch",name:"司机午餐补贴",unit:"餐",rate:30}
 ];
 var PRESETS={
- nt_hq:{name:"南通→虹桥机场",sub:"600 元全包",title:"南通 → 虹桥机场接送（单程）",route:"南通 → 虹桥机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ nt_hq:{name:"南通→虹桥机场",kind:"送机",from:"",to:"虹桥机场",sub:"600 元全包",title:"南通 → 虹桥机场接送（单程）",route:"南通 → 虹桥机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
- hq_nt:{name:"虹桥机场→南通",sub:"600 元全包",title:"虹桥机场 → 南通接送（单程）",route:"虹桥机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ hq_nt:{name:"虹桥机场→南通",kind:"接机",from:"虹桥机场",to:"",sub:"600 元全包",title:"虹桥机场 → 南通接送（单程）",route:"虹桥机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
- nt_pd:{name:"南通→浦东机场",sub:"600 元全包",title:"南通 → 浦东机场接送（单程）",route:"南通 → 浦东机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ nt_pd:{name:"南通→浦东机场",kind:"送机",from:"",to:"浦东机场",sub:"600 元全包",title:"南通 → 浦东机场接送（单程）",route:"南通 → 浦东机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
- pd_nt:{name:"浦东机场→南通",sub:"600 元全包",title:"浦东机场 → 南通接送（单程）",route:"浦东机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ pd_nt:{name:"浦东机场→南通",kind:"接机",from:"浦东机场",to:"",sub:"600 元全包",title:"浦东机场 → 南通接送（单程）",route:"浦东机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
- nt_sh:{name:"南通市区→上海市区",sub:"600 元单程",title:"南通市区 → 上海市区（单程）",route:"南通市区 → 上海市区",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ nt_sh:{name:"南通市区→上海市区",kind:"送机",from:"南通市区",to:"上海市区",sub:"600 元单程",title:"南通市区 → 上海市区（单程）",route:"南通市区 → 上海市区",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程价，含高速费","7 座商务车，可提供沪牌","24 小时运营，提前预约","市区内上门接送（具体地址以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["停车费以实际发生为准（可谈全包）"]},
- sh_nt:{name:"上海市区→南通市区",sub:"600 元单程",title:"上海市区 → 南通市区（单程）",route:"上海市区 → 南通市区",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ sh_nt:{name:"上海市区→南通市区",kind:"接机",from:"上海市区",to:"南通市区",sub:"600 元单程",title:"上海市区 → 南通市区（单程）",route:"上海市区 → 南通市区",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程价，含高速费","7 座商务车，可提供沪牌","24 小时运营，提前预约","市区内上门接送（具体地址以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["停车费以实际发生为准（可谈全包）"]},
- xingdong:{name:"兴东机场接送",sub:"价格自己填",title:"南通兴东机场接送",route:"南通市区 ⇄ 兴东机场",price:"",unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[150,200,250,300],
+ xingdong:{name:"兴东机场接送",kind:"接机",from:"兴东机场",to:"南通市区",sub:"价格自己填",title:"南通兴东机场接送",route:"南通市区 ⇄ 兴东机场",price:"",unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[150,200,250,300],
   standard:["专车接送，提前预约","航班延误免费等待（以沟通为准）"],extra:["超出市区范围另行计价"],pay:["停车费以实际发生为准（可谈全包）"]},
- day:{name:"市内包天",sub:"价格自己填",title:"南通市内包天用车",route:"南通市区",price:"",unit:"元/天",invoice:"可开具发票 · 支持对公转账",prices:[800,1000,1200,1500],
+ day:{name:"市内包天",kind:"包车",from:"南通市区",to:"",sub:"价格自己填",title:"南通市内包天用车",route:"南通市区",price:"",unit:"元/天",invoice:"可开具发票 · 支持对公转账",prices:[800,1000,1200,1500],
   standard:["包天服务，含司机、油费","服务时长与里程以沟通确认为准"],extra:["超时、超里程另行计价"],pay:["高速费、停车费由客户承担"]},
- custom:{name:"自定义",sub:"自己写",title:"用车服务报价",route:"",price:"",unit:"元",invoice:"可开具发票 · 支持对公转账",prices:[600,800,1000],
+ custom:{name:"自定义",kind:"包车",from:"",to:"",sub:"自己写",title:"用车服务报价",route:"",price:"",unit:"元",invoice:"可开具发票 · 支持对公转账",prices:[600,800,1000],
   standard:["服务内容以沟通确认为准"],extra:[],pay:[]}
 };
 var curType="nt_hq",rows={standard:[],extra:[],pay:[]};
@@ -246,7 +257,7 @@ document.querySelectorAll("#typeBtns button").forEach(function(b){
 });
 function applyPreset(k){
  curType=k;var p=PRESETS[k];
- $("title").value=p.title;$("route").value=p.route;$("price").value=p.price;$("unit").value=p.unit;$("invoice").value=p.invoice;
+ $("title").value=p.title;$("route").value=p.route;$("tripKind").value=p.kind||"包车";$("fromPlace").value=p.from||"";$("toPlace").value=p.to||"";$("tripType").value="单程";$("price").value=p.price;$("unit").value=p.unit;$("invoice").value=p.invoice;
  $("qty").value=1;ADDON_DEFS.forEach(function(a){$("addon_"+a.key).value=0});
  rows={standard:p.standard.slice(),extra:p.extra.slice(),pay:p.pay.slice()};
  qno=quoteNo();renderPriceChips();render();
@@ -284,7 +295,7 @@ function calc(){
 function state(){
  var c=calc();
  return{type:curType,company:$("company").value.trim(),customer:$("customer").value.trim(),
-  useDate:$("useDate").value,flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
+  useDate:$("useDate").value,useTime:$("useTime").value,tripKind:$("tripKind").value,tripType:$("tripType").value,fromPlace:$("fromPlace").value.trim(),toPlace:$("toPlace").value.trim(),viaRoute:$("viaRoute").value.trim(),clientPhone:$("clientPhone").value.trim(),flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
   price:$("price").value,qty:c.qty,unit:$("unit").value.trim(),invoice:$("invoice").value.trim(),
   validDays:$("validDays").value,note:$("note").value.trim(),contact:$("contact").value.trim(),phone:$("phone").value.trim(),
   addons:ADDON_DEFS.map(function(a){return{key:a.key,name:a.name,unit:a.unit,rate:a.rate,n:Number($("addon_"+a.key).value)||0}}),
@@ -299,59 +310,54 @@ var draftTimer=null;
 function render(){
  var s=state(),c=calc();
  document.querySelectorAll("#typeBtns button").forEach(function(b){b.classList.toggle("on",b.dataset.type===curType)});
- document.querySelectorAll("#coChips button").forEach(function(b){b.classList.toggle("on",b.dataset.co===s.company)});
  $("topCo").textContent=(s.company||"租车")+" · 报价工具";
  $("btnCall").href="tel:"+s.phone.replace(/[^0-9+]/g,"");
  $("totalVal").innerHTML="¥"+fmt(c.total)+(c.qty>1||c.addTotal>0?"":' <small>'+esc(s.unit)+"</small>");
  $("totalBreak").textContent=c.parts.length?("算法："+c.parts.join(" ＋ ")+" ＝ ¥"+fmt(c.total)):"";
- var sub=[s.customer?("客户："+s.customer):"",s.useDate?("用车日期："+s.useDate):"",s.car,s.route,s.flightNo?("航班/动车："+s.flightNo):"",s.pickupSign?("接机举牌："+s.pickupSign):""].filter(Boolean).join("　·　");
+ var dl=dispatchLines();
  $("sheet").innerHTML=
-  '<div class="sheetHead"><div class="co">'+esc(s.company||"租车公司")+'</div>'+
-  '<div class="meta">商业报价单　单号 '+esc(s.qno)+'　日期 '+esc(s.date)+'　有效期 '+esc(s.validDays||"15")+' 天</div></div>'+
-  '<div class="sheetTitle">'+esc(s.title||"用车服务报价")+'</div>'+
-  (sub?'<div class="sheetSub">'+esc(sub)+'</div>':"")+
-  '<div class="priceBar"><div class="lab">'+esc(s.invoice||"报价")+(c.parts.length?'<br>'+esc(c.parts.join(" ＋ ")):"")+'</div>'+
-  '<div class="val">¥ '+fmt(c.total)+'</div></div>'+
-  secHtml("01 服务标准",s.rows.standard)+secHtml("02 额外收费",s.rows.extra)+secHtml("03 客户承担费用",s.rows.pay)+
-  (s.note?'<div class="sec"><h3>备注</h3><ul><li>· '+esc(s.note)+'</li></ul></div>':"")+
-  '<div class="foot">联系人：<b>'+esc(s.contact)+'</b>　<a href="tel:'+esc(s.phone)+'">'+esc(s.phone)+'</a><br>'+esc(s.company)+'</div>';
+  '<div class="sheetHead"><div class="co">'+esc(s.company||"速达车队")+'</div>'+
+  '<div class="meta">派车单　单号 '+esc(s.qno)+'　日期 '+esc(s.date)+'</div></div>'+
+  '<div style="font-size:21px;line-height:1.65;padding:6px 2px">'+dl.map(function(x){
+    if(x.indexOf("——")===0)return '<div style="color:#c9b8a6;overflow:hidden;white-space:nowrap">'+esc(x)+'</div>';
+    if(x.indexOf("包车")===0&&x.slice(-1)==="元")return '<div style="font-weight:800;color:#a34a2b;font-size:24px">'+esc(x)+'</div>';
+    return '<div>'+esc(x)+'</div>'}).join("")+'</div>'+
+  '<div class="foot">联系人：<b>'+esc(s.contact)+'</b>　<a href="tel:'+esc(s.phone)+'">'+esc(s.phone)+'</a></div>';
  clearTimeout(draftTimer);
  draftTimer=setTimeout(function(){
   try{localStorage.setItem("quoteDraft",JSON.stringify(s));
       localStorage.setItem("quoteSettings",JSON.stringify({company:s.company,contact:s.contact,phone:s.phone}))}catch(e){}
  },300);
 }
-["customer","useDate","car","route","title","flightNo","pickupSign","price","qty","unit","invoice","validDays","note","company","contact","phone"].forEach(function(id){
+["customer","useDate","useTime","tripKind","tripType","fromPlace","toPlace","viaRoute","clientPhone","car","route","title","flightNo","pickupSign","price","qty","unit","invoice","validDays","note","company","contact","phone"].forEach(function(id){
  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
 });
 $("qtyMinus").onclick=function(){$("qty").value=Math.max(1,(Number($("qty").value)||1)-1);render()};
 $("qtyPlus").onclick=function(){$("qty").value=(Number($("qty").value)||1)+1;render()};
-document.querySelectorAll("#coChips button").forEach(function(b){
- b.onclick=function(){$("company").value=b.dataset.co;render();toast("公司名已换成「"+b.dataset.co+"」，已记住")};
-});
 
-/* 复制微信文本 */
-function quoteText(){
+/* 复制微信文本（派车单版式） */
+function dispatchLines(){
  var s=state(),c=calc(),L=[];
- L.push("【"+(s.company||"租车")+" · 商业报价单】");
- L.push(s.title||"用车服务报价");
- if(s.customer)L.push("客户："+s.customer);
- if(s.useDate)L.push("用车日期："+s.useDate);
- if(s.car)L.push("车型："+s.car);
- if(s.route)L.push("路线/地区："+s.route);
- if(s.flightNo)L.push("航班/动车号："+s.flightNo);
+ if(s.tripKind)L.push(s.tripKind);
+ if(s.useDate){var p=s.useDate.split("-");L.push(Number(p[1])+"月"+p[2]+"日"+(s.useTime||""))}
+ else if(s.useTime)L.push(s.useTime);
+ if(s.flightNo)L.push((/^[GDC]/i.test(s.flightNo)?"车次号":"航班号")+s.flightNo);
+ if(s.fromPlace)L.push(s.fromPlace);
+ if(s.toPlace)L.push((s.tripKind==="送机"?"去":"到")+s.toPlace);
+ if(s.car)L.push(s.car);
+ if(s.viaRoute)L.push(s.viaRoute);
+ if(s.tripType)L.push(s.tripType);
  if(s.pickupSign)L.push("接机举牌："+s.pickupSign);
- L.push("💰 总价：¥"+fmt(c.total)+"（基础价 ¥"+fmt(c.price)+" "+s.unit+(c.qty>1?" × "+c.qty:"")+"，"+(s.invoice||"")+"）");
- if(c.parts.length>1||c.addTotal>0)L.push("算法："+c.parts.join(" ＋ "));
- [["01 服务标准",s.rows.standard],["02 额外收费",s.rows.extra],["03 客户承担费用",s.rows.pay]].forEach(function(p){
-  var items=p[1].filter(function(x){return x.trim()});
-  if(items.length){L.push("");L.push(p[0]);items.forEach(function(x){L.push("· "+x)})}
- });
- if(s.note)L.push("备注："+s.note);
- L.push("");L.push("报价日期："+s.date+"，有效期 "+(s.validDays||15)+" 天");
- L.push("联系人："+s.contact+" "+s.phone);
- return L.join("\n");
+ var contact=(s.customer||s.clientPhone)?("联系客户"+s.customer+s.clientPhone):"";
+ var price=c.total>0?("包车"+fmt(c.total)+"元"):"";
+ var note=s.note?("（备注："+s.note+"）"):"";
+ [contact,price,note].forEach(function(x){if(x)L.push(x)});
+ L.push("——————————————-");
+ [contact,price,note].forEach(function(x){if(x)L.push(x)});
+ L.push("——————————————-");
+ return L;
 }
+function quoteText(){return dispatchLines().join(String.fromCharCode(10))}
 function copyText(){
  var txt=quoteText();
  function done(){toast("✅ 已复制，去微信粘贴发送就行")}
@@ -369,22 +375,15 @@ $("btnCopy").onclick=copyText;
 function buildCanvas(){
  var s=state(),c=calc(),W=1080,pad=72,lines=[];
  function add(text,size,bold,color,gap){lines.push({text:text,size:size,bold:!!bold,color:color||"#2b2118",gap:gap||14})}
- add(s.company||"租车公司",54,true,"#3a2a1e",6);
- add("商业报价单　单号 "+s.qno+"　"+s.date,28,false,"#7a6a5c",30);
- add(s.title||"用车服务报价",44,true,"#2b2118",10);
- var sub=[s.customer?("客户："+s.customer):"",s.useDate?("用车日期："+s.useDate):"",s.car,s.route,s.flightNo?("航班/动车："+s.flightNo):"",s.pickupSign?("接机举牌："+s.pickupSign):""].filter(Boolean).join("　·　");
- if(sub)add(sub,30,false,"#7a6a5c",26);
- lines.push({price:true});
- [["01 服务标准",s.rows.standard],["02 额外收费",s.rows.extra],["03 客户承担费用",s.rows.pay]].forEach(function(p){
-  var items=p[1].filter(function(x){return x.trim()});
-  if(!items.length)return;
-  add(p[0],34,true,"#a34a2b",12);
-  items.forEach(function(x){add("· "+x,31,false,"#3d3226",10)});
-  add("",10,false,"#fff",16);
+ add(s.company||"速达车队",54,true,"#3a2a1e",6);
+ add("派车单　单号 "+s.qno+"　"+s.date,28,false,"#7a6a5c",30);
+ dispatchLines().forEach(function(x){
+  if(x.indexOf("——")===0)add(x,30,false,"#c9b8a6",10);
+  else if(x.indexOf("包车")===0&&x.slice(-1)==="元")add(x,46,true,"#a34a2b",12);
+  else if(x==="接机"||x==="送机"||x==="包车")add(x,48,true,"#2b2118",12);
+  else add(x,38,false,"#2b2118",12);
  });
- if(s.note)add("备注："+s.note,30,false,"#3d3226",20);
  add("联系人："+s.contact+"　"+s.phone,32,true,"#3a2a1e",6);
- add("报价有效期 "+(s.validDays||15)+" 天",28,false,"#7a6a5c",0);
  var cv=document.createElement("canvas"),ctx=cv.getContext("2d");
  function wrapText(text,maxW){
   var out=[],cur="";
@@ -475,7 +474,7 @@ $("btnSave").onclick=saveHist;$("btnSave2").onclick=saveHist;
 function applyState(s){
  curType=({airport:"nt_hq",hongqiao:"nt_hq",pudong:"nt_pd",monthly:"nt_hq"}[s.type]||s.type||"custom"); if(!PRESETS[curType])curType="custom";
  $("company").value=s.company||"";$("customer").value=s.customer||"";$("useDate").value=s.useDate||"";
- $("flightNo").value=s.flightNo||"";$("pickupSign").value=s.pickupSign||"";$("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
+ $("useTime").value=s.useTime||"";$("tripKind").value=s.tripKind||"包车";$("tripType").value=s.tripType||"单程";$("fromPlace").value=s.fromPlace||"";$("toPlace").value=s.toPlace||"";$("viaRoute").value=s.viaRoute||"";$("clientPhone").value=s.clientPhone||"";$("flightNo").value=s.flightNo||"";$("pickupSign").value=s.pickupSign||"";$("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
  $("price").value=s.price;$("qty").value=s.qty||1;$("unit").value=s.unit||"元";
  $("invoice").value=s.invoice||"";$("validDays").value=s.validDays||15;$("note").value=s.note||"";
  $("contact").value=s.contact||"";$("phone").value=s.phone||"";
@@ -506,6 +505,16 @@ function renderHist(){
 /* 初始化：恢复草稿，否则默认南通→虹桥 */
 (function init(){
  var restored=false;
+ try{
+  if(!localStorage.getItem("companyV2")){
+   ["quoteDraft","quoteSettings"].forEach(function(k){
+    var o=JSON.parse(localStorage.getItem(k)||"null");
+    if(o&&(o.company==="南通速达租车"||o.company==="速途租车")){o.company="速达车队";localStorage.setItem(k,JSON.stringify(o))}
+   });
+   localStorage.setItem("companyV2","1");
+   var _d=JSON.parse(localStorage.getItem("quoteDraft")||"null");if(_d&&_d.car==="别克 GL8（7座）"){_d.car="别克商务车";localStorage.setItem("quoteDraft",JSON.stringify(_d))}
+  }
+ }catch(e){}
  try{
   var draft=JSON.parse(localStorage.getItem("quoteDraft")||"null");
   if(draft&&draft.title&&draft.type!=="monthly"){applyState(draft);restored=true}
