@@ -121,6 +121,10 @@ button[disabled]{opacity:.55}
     <input id="route" value="南通 → 虹桥机场">
     <label>报价标题</label>
     <input id="title" value="南通 → 虹桥机场接送（单程）">
+    <div class="grid2">
+      <div><label>航班号 / 动车号（可不填）</label><input id="flightNo" placeholder="例如：MU244、G1234" autocomplete="off"></div>
+      <div><label>接机举牌（可不填）</label><input id="pickupSign" placeholder="例如：川村" autocomplete="off"></div>
+    </div>
   </div>
 
   <div class="card">
@@ -280,7 +284,7 @@ function calc(){
 function state(){
  var c=calc();
  return{type:curType,company:$("company").value.trim(),customer:$("customer").value.trim(),
-  useDate:$("useDate").value,car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
+  useDate:$("useDate").value,flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
   price:$("price").value,qty:c.qty,unit:$("unit").value.trim(),invoice:$("invoice").value.trim(),
   validDays:$("validDays").value,note:$("note").value.trim(),contact:$("contact").value.trim(),phone:$("phone").value.trim(),
   addons:ADDON_DEFS.map(function(a){return{key:a.key,name:a.name,unit:a.unit,rate:a.rate,n:Number($("addon_"+a.key).value)||0}}),
@@ -300,7 +304,7 @@ function render(){
  $("btnCall").href="tel:"+s.phone.replace(/[^0-9+]/g,"");
  $("totalVal").innerHTML="¥"+fmt(c.total)+(c.qty>1||c.addTotal>0?"":' <small>'+esc(s.unit)+"</small>");
  $("totalBreak").textContent=c.parts.length?("算法："+c.parts.join(" ＋ ")+" ＝ ¥"+fmt(c.total)):"";
- var sub=[s.customer?("客户："+s.customer):"",s.useDate?("用车日期："+s.useDate):"",s.car,s.route].filter(Boolean).join("　·　");
+ var sub=[s.customer?("客户："+s.customer):"",s.useDate?("用车日期："+s.useDate):"",s.car,s.route,s.flightNo?("航班/动车："+s.flightNo):"",s.pickupSign?("接机举牌："+s.pickupSign):""].filter(Boolean).join("　·　");
  $("sheet").innerHTML=
   '<div class="sheetHead"><div class="co">'+esc(s.company||"租车公司")+'</div>'+
   '<div class="meta">商业报价单　单号 '+esc(s.qno)+'　日期 '+esc(s.date)+'　有效期 '+esc(s.validDays||"15")+' 天</div></div>'+
@@ -317,7 +321,7 @@ function render(){
       localStorage.setItem("quoteSettings",JSON.stringify({company:s.company,contact:s.contact,phone:s.phone}))}catch(e){}
  },300);
 }
-["customer","useDate","car","route","title","price","qty","unit","invoice","validDays","note","company","contact","phone"].forEach(function(id){
+["customer","useDate","car","route","title","flightNo","pickupSign","price","qty","unit","invoice","validDays","note","company","contact","phone"].forEach(function(id){
  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
 });
 $("qtyMinus").onclick=function(){$("qty").value=Math.max(1,(Number($("qty").value)||1)-1);render()};
@@ -335,6 +339,8 @@ function quoteText(){
  if(s.useDate)L.push("用车日期："+s.useDate);
  if(s.car)L.push("车型："+s.car);
  if(s.route)L.push("路线/地区："+s.route);
+ if(s.flightNo)L.push("航班/动车号："+s.flightNo);
+ if(s.pickupSign)L.push("接机举牌："+s.pickupSign);
  L.push("💰 总价：¥"+fmt(c.total)+"（基础价 ¥"+fmt(c.price)+" "+s.unit+(c.qty>1?" × "+c.qty:"")+"，"+(s.invoice||"")+"）");
  if(c.parts.length>1||c.addTotal>0)L.push("算法："+c.parts.join(" ＋ "));
  [["01 服务标准",s.rows.standard],["02 额外收费",s.rows.extra],["03 客户承担费用",s.rows.pay]].forEach(function(p){
@@ -366,7 +372,7 @@ function buildCanvas(){
  add(s.company||"租车公司",54,true,"#3a2a1e",6);
  add("商业报价单　单号 "+s.qno+"　"+s.date,28,false,"#7a6a5c",30);
  add(s.title||"用车服务报价",44,true,"#2b2118",10);
- var sub=[s.customer?("客户："+s.customer):"",s.useDate?("用车日期："+s.useDate):"",s.car,s.route].filter(Boolean).join("　·　");
+ var sub=[s.customer?("客户："+s.customer):"",s.useDate?("用车日期："+s.useDate):"",s.car,s.route,s.flightNo?("航班/动车："+s.flightNo):"",s.pickupSign?("接机举牌："+s.pickupSign):""].filter(Boolean).join("　·　");
  if(sub)add(sub,30,false,"#7a6a5c",26);
  lines.push({price:true});
  [["01 服务标准",s.rows.standard],["02 额外收费",s.rows.extra],["03 客户承担费用",s.rows.pay]].forEach(function(p){
@@ -469,7 +475,7 @@ $("btnSave").onclick=saveHist;$("btnSave2").onclick=saveHist;
 function applyState(s){
  curType=({airport:"nt_hq",hongqiao:"nt_hq",pudong:"nt_pd",monthly:"nt_hq"}[s.type]||s.type||"custom"); if(!PRESETS[curType])curType="custom";
  $("company").value=s.company||"";$("customer").value=s.customer||"";$("useDate").value=s.useDate||"";
- $("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
+ $("flightNo").value=s.flightNo||"";$("pickupSign").value=s.pickupSign||"";$("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
  $("price").value=s.price;$("qty").value=s.qty||1;$("unit").value=s.unit||"元";
  $("invoice").value=s.invoice||"";$("validDays").value=s.validDays||15;$("note").value=s.note||"";
  $("contact").value=s.contact||"";$("phone").value=s.phone||"";
