@@ -9,38 +9,41 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ivory:#f7f3ec;--card:#fffdf8;--terra:#c25e3a;--terra-d:#a34a2b;--ink:#2b2118;--mut:#7a6a5c;--line:#e7dccb;--green:#2e7d5b;--red:#b3402e}
 html,body{overflow-x:hidden}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--ivory);color:var(--ink);font-size:19px;line-height:1.55}
-.wrap{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom))}
-.top{background:linear-gradient(135deg,#3a2a1e,#5a3d28);color:#fdf6ea;border-radius:20px;padding:22px 18px;margin-bottom:14px}
-.top h1{margin:0;font-size:29px;letter-spacing:1px}
-.top p{margin:6px 0 0;color:#e8d5bd;font-size:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 12px;font-size:21px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--ivory);color:var(--ink);font-size:18px;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(110px + env(safe-area-inset-bottom))}
+.top{background:linear-gradient(135deg,#3a2a1e,#5a3d28);color:#fdf6ea;border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.top h1{margin:0;font-size:24px;letter-spacing:1px}
+.top p{margin:3px 0 0;color:#e8d5bd;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.card h2{margin:0 0 8px;font-size:19px}
 .card h2 .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;align-items:center;justify-content:center;font-size:16px;margin-right:8px;vertical-align:-3px}
-.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.types button{min-height:68px;font-size:19px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:14px;color:var(--ink);cursor:pointer;padding:8px}
-.types button small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}
+.types{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.types button{min-height:56px;font-size:16px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);cursor:pointer;padding:6px 2px;line-height:1.3}
+.types button small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:1px}
 .types button.on{border-color:var(--terra);background:#fbeee6;color:var(--terra-d)}
 .types button.on small{color:var(--terra-d)}
-label{display:block;font-size:16px;color:var(--mut);margin:14px 0 6px;font-weight:600}
-input,textarea,select{width:100%;min-width:0;max-width:100%;font-size:19px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;min-height:54px}
+label{display:block;font-size:15px;color:var(--mut);margin:9px 0 4px;font-weight:600}
+input,textarea,select{width:100%;min-width:0;max-width:100%;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-family:inherit;min-height:48px}
 input:focus,textarea:focus{outline:2px solid var(--terra);border-color:var(--terra)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid2>*{min-width:0}
 .stack>*{min-width:0}
-input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;min-height:54px;text-align:left}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.chips button{min-height:50px;padding:8px 16px;font-size:17px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;color:var(--ink)}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;min-height:48px;text-align:left}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.chips button{min-height:40px;padding:5px 13px;font-size:16px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;color:var(--ink)}
 .chips button.on{border-color:var(--terra);background:#fbeee6;color:var(--terra-d)}
 .stepper{display:grid;grid-template-columns:44px 1fr 44px;gap:4px;align-items:center}
-.stepper button{min-height:50px;font-size:24px;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--terra-d)}
-.stepper input{min-height:50px}
-.totalBar{background:#3a2a1e;color:#fdf6ea;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stepper button{min-height:48px;font-size:24px;font-weight:800;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--terra-d)}
+.stepper input{min-height:48px}
+.totalBar{background:#3a2a1e;color:#fdf6ea;border-radius:13px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .totalBar .lab{font-size:16px;color:#e8d5bd}
-.totalBar .val{font-size:36px;font-weight:800}
+.totalBar .val{font-size:30px;font-weight:800}
 .totalBar .val small{font-size:17px;font-weight:600}
-.hint{font-size:15px;color:var(--mut);margin-top:8px}
-#sheet{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 20px;box-shadow:0 4px 18px rgba(58,42,30,.10)}
+.hint{font-size:14px;color:var(--mut);margin-top:6px}
+.seg{display:flex;gap:6px;margin:0 0 6px}
+.seg button{flex:1;min-height:44px;font-size:17px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:11px;color:var(--ink);cursor:pointer;padding:4px 2px}
+.seg button.on{border-color:var(--terra);background:#fbeee6;color:var(--terra-d)}
+#sheet{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 16px;box-shadow:0 4px 18px rgba(58,42,30,.10)}
 .sheetHead{border-bottom:3px solid var(--terra);padding-bottom:12px}
 .sheetHead .co{font-size:27px;font-weight:800;color:#3a2a1e;letter-spacing:1px}
 .sheetHead .meta{font-size:14px;color:var(--mut);margin-top:4px}
@@ -57,7 +60,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100
 .foot{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:16px}
 .foot a{color:var(--terra-d);font-weight:800;text-decoration:none}
 .bigBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.bigBtns button,.bigBtns a{min-height:58px;font-size:18px;font-weight:700;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.bigBtns button,.bigBtns a{min-height:52px;font-size:18px;font-weight:700;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none}
 .actionBar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;max-width:560px;margin:0 auto;z-index:50}
 .actionBar button{min-height:62px;font-size:18px;font-weight:800;border-radius:14px;border:none;cursor:pointer}
 .btnMain{background:var(--green);color:#fff}
@@ -110,22 +113,23 @@ button[disabled]{opacity:.55}
       <div><label>出发时间</label><input id="useTime" type="time"></div>
     </div>
     <div class="grid2">
-      <div><label>航班号 / 动车号</label><input id="flightNo" placeholder="例如：MU530" autocomplete="off"></div>
-      <div><label>接机举牌</label><input id="pickupSign" placeholder="例如：川村" autocomplete="off"></div>
+      <div><label id="flightLabel">航班号</label>
+        <div class="seg" id="flightSeg"><button type="button" data-val="flight" class="on">✈ 航班</button><button type="button" data-val="train">🚄 动车</button></div>
+        <input type="hidden" id="flightMode" value="flight">
+        <input id="flightNo" placeholder="例如：MU530" autocomplete="off"></div>
+      <div><label>接机举牌</label><input id="pickupSign" placeholder="例如：川村" autocomplete="off" style="margin-top:50px"></div>
     </div>
-    <label>上车地点</label>
-    <input id="fromPlace" placeholder="例如：晓风印月东门" autocomplete="off">
-    <label>下车地点</label>
-    <input id="toPlace" value="虹桥机场" autocomplete="off">
     <div class="grid2">
-      <div><label>联系客户姓名</label><input id="customer" placeholder="客户姓名" autocomplete="off"></div>
-      <div><label>联系客户电话</label><input id="clientPhone" type="tel" placeholder="客户电话" autocomplete="off"></div>
+      <div><label>上车地点</label><input id="fromPlace" placeholder="上车地点" autocomplete="off"></div>
+      <div><label>下车地点</label><input id="toPlace" value="虹桥机场" autocomplete="off"></div>
     </div>
-    <div class="chips" id="custChips"></div>
+    <div class="chips" id="placeChips"></div>
+    <p class="hint" style="margin-top:4px">点常用地点，填进刚点的上车/下车框</p>
     <div class="grid2">
       <div><label>出行人姓名</label><input id="travelerName" placeholder="出行人姓名" autocomplete="off"></div>
       <div><label>出行人电话</label><input id="travelerPhone" type="tel" placeholder="出行人电话" autocomplete="off"></div>
     </div>
+    <div class="chips" id="custChips"></div>
     <div class="grid2">
       <div><label>价格（元）</label><input id="price" type="number" inputmode="numeric" value="600"></div>
       <div><label>数量（几趟 / 几天）</label>
@@ -144,8 +148,10 @@ button[disabled]{opacity:.55}
   <div class="card">
     <h2>司机、路线和公司</h2>
     <div class="grid2">
-      <div><label>类型</label><select id="tripKind"><option>接机</option><option selected>送机</option><option>包车</option></select></div>
-      <div><label>单程 / 往返</label><select id="tripType"><option selected>单程</option><option>往返</option></select></div>
+      <div><label>类型</label><input type="hidden" id="tripKind" value="送机">
+        <div class="seg" data-for="tripKind"><button type="button" data-val="接机">接机</button><button type="button" data-val="送机" class="on">送机</button><button type="button" data-val="包车">包车</button></div></div>
+      <div><label>单程 / 往返</label><input type="hidden" id="tripType" value="单程">
+        <div class="seg" data-for="tripType"><button type="button" data-val="单程" class="on">单程</button><button type="button" data-val="往返">往返</button></div></div>
     </div>
     <div class="grid2">
       <div><label>车型</label><input id="car" value="别克商务车"></div>
@@ -156,7 +162,8 @@ button[disabled]{opacity:.55}
     <label>备注</label>
     <input id="note" placeholder="例如：公司业务 服务好">
     <div class="grid2">
-      <div><label>牌照类型</label><select id="plateType"><option value="">不填</option><option>沪牌</option><option>苏牌</option></select></div>
+      <div><label>牌照类型</label><input type="hidden" id="plateType" value="">
+        <div class="seg" data-for="plateType"><button type="button" data-val="沪牌">沪牌</button><button type="button" data-val="苏牌">苏牌</button><button type="button" data-val="" class="on">不填</button></div></div>
       <div><label>车牌号</label><input id="plateNo" placeholder="车牌号" autocomplete="off"></div>
     </div>
     <div class="grid2">
@@ -169,16 +176,11 @@ button[disabled]{opacity:.55}
       <div><label>联系人</label><input id="contact" value="吴松林"></div>
       <div><label>电话</label><input id="phone" type="tel" value="13606291448"></div>
     </div>
-    <label>服务地区 / 路线</label>
-    <input id="route" value="南通 → 虹桥机场">
-    <label>报价标题</label>
-    <input id="title" value="南通 → 虹桥机场接送（单程）">
-    <div class="grid2">
-      <div><label>单位</label><input id="unit" value="元/趟"></div>
-      <div><label>报价有效期（天）</label><input id="validDays" type="number" inputmode="numeric" value="15"></div>
-    </div>
-    <label>发票</label>
-    <input id="invoice" value="可开具发票 · 支持对公转账">
+    <input type="hidden" id="route" value="南通 → 虹桥机场">
+    <input type="hidden" id="title" value="南通 → 虹桥机场接送（单程）">
+    <input type="hidden" id="unit" value="元/趟">
+    <input type="hidden" id="validDays" value="15">
+    <input type="hidden" id="invoice" value="可开具发票 · 支持对公转账">
     <p class="hint">司机、车牌、公司名填一次就记住；草稿自动保存，关掉再打开还在。</p>
   </div>
 
@@ -212,16 +214,16 @@ button[disabled]{opacity:.55}
 "use strict";
 var $=function(id){return document.getElementById(id)};
 var PRESETS={
- nt_hq:{name:"南通→虹桥机场",kind:"送机",from:"",to:"虹桥机场",sub:"600 元全包",title:"南通 → 虹桥机场接送（单程）",route:"南通 → 虹桥机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ nt_hq:{name:"南通→虹桥机场",kind:"送机",from:"南通市区",to:"虹桥机场",sub:"600 元全包",title:"南通 → 虹桥机场接送（单程）",route:"南通 → 虹桥机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
- hq_nt:{name:"虹桥机场→南通",kind:"接机",from:"虹桥机场",to:"",sub:"600 元全包",title:"虹桥机场 → 南通接送（单程）",route:"虹桥机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ hq_nt:{name:"虹桥机场→南通",kind:"接机",from:"虹桥机场",to:"南通市区",sub:"600 元全包",title:"虹桥机场 → 南通接送（单程）",route:"虹桥机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
- nt_pd:{name:"南通→浦东机场",kind:"送机",from:"",to:"浦东机场",sub:"600 元全包",title:"南通 → 浦东机场接送（单程）",route:"南通 → 浦东机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ nt_pd:{name:"南通→浦东机场",kind:"送机",from:"南通市区",to:"浦东机场",sub:"600 元全包",title:"南通 → 浦东机场接送（单程）",route:"南通 → 浦东机场",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
- pd_nt:{name:"浦东机场→南通",kind:"接机",from:"浦东机场",to:"",sub:"600 元全包",title:"浦东机场 → 南通接送（单程）",route:"浦东机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
+ pd_nt:{name:"浦东机场→南通",kind:"接机",from:"浦东机场",to:"南通市区",sub:"600 元全包",title:"浦东机场 → 南通接送（单程）",route:"浦东机场 → 南通",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
   standard:["单程全包价，含高速费、停车费","7 座商务车，可提供沪牌","24 小时运营，提前预约","航班延误免费等待（以沟通为准）"],
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["无额外费用，600 元全包"]},
  nt_sh:{name:"南通市区→上海市区",kind:"送机",from:"南通市区",to:"上海市区",sub:"600 元单程",title:"南通市区 → 上海市区（单程）",route:"南通市区 → 上海市区",price:600,unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[550,600,650,700],
@@ -232,7 +234,7 @@ var PRESETS={
   extra:["夜间时段或节假日价格以沟通确认为准"],pay:["停车费以实际发生为准（可谈全包）"]},
  xingdong:{name:"兴东机场接送",kind:"接机",from:"兴东机场",to:"南通市区",sub:"价格自己填",title:"南通兴东机场接送",route:"南通市区 ⇄ 兴东机场",price:"",unit:"元/趟",invoice:"可开具发票 · 支持对公转账",prices:[150,200,250,300],
   standard:["专车接送，提前预约","航班延误免费等待（以沟通为准）"],extra:["超出市区范围另行计价"],pay:["停车费以实际发生为准（可谈全包）"]},
- day:{name:"市内包天",kind:"包车",from:"南通市区",to:"",sub:"价格自己填",title:"南通市内包天用车",route:"南通市区",price:"",unit:"元/天",invoice:"可开具发票 · 支持对公转账",prices:[800,1000,1200,1500],
+ day:{name:"市内包天",kind:"包车",from:"南通市区",to:"南通市区",sub:"价格自己填",title:"南通市内包天用车",route:"南通市区",price:"",unit:"元/天",invoice:"可开具发票 · 支持对公转账",prices:[800,1000,1200,1500],
   standard:["包天服务，含司机、油费","服务时长与里程以沟通确认为准"],extra:["超出约定范围另行计价"],pay:["高速费、停车费由客户承担"]},
  custom:{name:"自定义",kind:"包车",from:"",to:"",sub:"自己写",title:"用车服务报价",route:"",price:"",unit:"元",invoice:"可开具发票 · 支持对公转账",prices:[600,800,1000],
   standard:["服务内容以沟通确认为准"],extra:[],pay:[]}
@@ -268,10 +270,10 @@ function renderPriceChips(){
 function renderCustChips(){
  var box=$("custChips");box.innerHTML="";
  var seen={},names=[];
- loadHist().forEach(function(s){if(s.customer&&!seen[s.customer]){seen[s.customer]=1;names.push(s.customer)}});
+ loadHist().forEach(function(s){var n=s.travelerName||s.customer;if(n&&!seen[n]){seen[n]=1;names.push(n)}});
  names.slice(0,6).forEach(function(n){
   var b=document.createElement("button");b.textContent=n;
-  b.onclick=function(){$("customer").value=n;render()};
+  b.onclick=function(){$("travelerName").value=n;render()};
   box.appendChild(b);
  });
 }
@@ -283,8 +285,8 @@ function calc(){
 }
 function state(){
  var c=calc();
- return{type:curType,company:$("company").value.trim(),customer:$("customer").value.trim(),
-  useDate:$("useDate").value,useTime:$("useTime").value,tripKind:$("tripKind").value,tripType:$("tripType").value,fromPlace:$("fromPlace").value.trim(),toPlace:$("toPlace").value.trim(),viaRoute:$("viaRoute").value.trim(),clientPhone:$("clientPhone").value.trim(),travelerName:$("travelerName").value.trim(),travelerPhone:$("travelerPhone").value.trim(),itinerary:$("itinerary").value.trim(),plateType:$("plateType").value,plateNo:$("plateNo").value.trim(),driverName:$("driverName").value.trim(),driverPhone:$("driverPhone").value.trim(),flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
+ return{type:curType,company:$("company").value.trim(),flightMode:$("flightMode").value,
+  useDate:$("useDate").value,useTime:$("useTime").value,tripKind:$("tripKind").value,tripType:$("tripType").value,fromPlace:$("fromPlace").value.trim(),toPlace:$("toPlace").value.trim(),viaRoute:$("viaRoute").value.trim(),travelerName:$("travelerName").value.trim(),travelerPhone:$("travelerPhone").value.trim(),itinerary:$("itinerary").value.trim(),plateType:$("plateType").value,plateNo:$("plateNo").value.trim(),driverName:$("driverName").value.trim(),driverPhone:$("driverPhone").value.trim(),flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
   price:$("price").value,qty:c.qty,unit:$("unit").value.trim(),invoice:$("invoice").value.trim(),
   validDays:$("validDays").value,note:$("note").value.trim(),contact:$("contact").value.trim(),phone:$("phone").value.trim(),
   total:c.total,rows:JSON.parse(JSON.stringify(rows)),qno:qno,date:today()};
@@ -298,6 +300,7 @@ var draftTimer=null;
 function render(){
  var s=state(),c=calc();
  document.querySelectorAll("#typeBtns button").forEach(function(b){b.classList.toggle("on",b.dataset.type===curType)});
+ if(window.syncSegs)syncSegs();
  $("topCo").textContent=(s.company||"租车")+" · 报价工具";
  $("btnCall").href="tel:"+s.phone.replace(/[^0-9+]/g,"");
  $("totalVal").innerHTML="¥"+fmt(c.total)+(c.qty>1?"":' <small>'+esc(s.unit)+"</small>");
@@ -317,11 +320,36 @@ function render(){
       localStorage.setItem("quoteSettings",JSON.stringify({company:s.company,contact:s.contact,phone:s.phone,plateType:s.plateType,plateNo:s.plateNo,driverName:s.driverName,driverPhone:s.driverPhone,car:s.car}))}catch(e){}
  },300);
 }
-["customer","useDate","useTime","tripKind","tripType","fromPlace","toPlace","viaRoute","clientPhone","travelerName","travelerPhone","itinerary","plateType","plateNo","driverName","driverPhone","car","route","title","flightNo","pickupSign","price","qty","unit","invoice","validDays","note","company","contact","phone"].forEach(function(id){
+["useDate","useTime","fromPlace","toPlace","viaRoute","travelerName","travelerPhone","itinerary","plateType","plateNo","driverName","driverPhone","car","flightNo","pickupSign","price","qty","note","company","contact","phone"].forEach(function(id){
  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
 });
 $("qtyMinus").onclick=function(){$("qty").value=Math.max(1,(Number($("qty").value)||1)-1);render()};
 $("qtyPlus").onclick=function(){$("qty").value=(Number($("qty").value)||1)+1;render()};
+/* 点选按钮组（类型/单程/牌照/航班动车） */
+function syncSegs(){
+ document.querySelectorAll(".seg[data-for]").forEach(function(seg){
+  var v=$(seg.dataset.for).value;
+  seg.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.val===v)});
+ });
+ var fm=$("flightMode").value;
+ document.querySelectorAll("#flightSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.val===fm)});
+ $("flightLabel").textContent=fm==="train"?"动车号":"航班号";
+ $("flightNo").placeholder=fm==="train"?"例如：G1234":"例如：MU530";
+}
+document.querySelectorAll(".seg[data-for] button").forEach(function(b){
+ b.onclick=function(){$(b.parentNode.dataset.for).value=b.dataset.val;render()};
+});
+document.querySelectorAll("#flightSeg button").forEach(function(b){
+ b.onclick=function(){$("flightMode").value=b.dataset.val;render();$("flightNo").focus()};
+});
+/* 常用地点快捷词：填进最近点的上车/下车框 */
+var lastPlace="fromPlace";
+["fromPlace","toPlace"].forEach(function(id){$(id).addEventListener("focus",function(){lastPlace=id})});
+["浦东机场1号","虹桥机场","晓风印月东门","东院区","南通市区","上海市区","兴东机场"].forEach(function(n){
+ var b=document.createElement("button");b.type="button";b.textContent=n;
+ b.onclick=function(){$(lastPlace).value=n;render()};
+ $("placeChips").appendChild(b);
+});
 
 /* 复制微信文本（派车单版式） */
 function dispatchLines(){
@@ -329,7 +357,7 @@ function dispatchLines(){
  if(s.tripKind)L.push(s.tripKind);
  if(s.useDate){var p=s.useDate.split("-");L.push(Number(p[1])+"月"+p[2]+"日"+(s.useTime||""))}
  else if(s.useTime)L.push(s.useTime);
- if(s.flightNo)L.push((/^[GDC]/i.test(s.flightNo)?"车次号":"航班号")+s.flightNo);
+ if(s.flightNo)L.push((s.flightMode==="train"?"动车号":"航班号")+s.flightNo);
  if(s.fromPlace)L.push(s.fromPlace);
  if(s.toPlace)L.push((s.tripKind==="送机"?"去":"到")+s.toPlace);
  if(s.itinerary)s.itinerary.split(/[，,；;]/).forEach(function(x){if(x.trim())L.push(x.trim())});
@@ -338,13 +366,17 @@ function dispatchLines(){
  if(s.viaRoute)L.push(s.viaRoute);
  var tt=[s.plateType,s.tripType].filter(Boolean).join(" ");if(tt)L.push(tt);
  if(s.pickupSign)L.push("接机举牌："+s.pickupSign);
- var contact=(s.customer||s.clientPhone)?("联系客户"+s.customer+s.clientPhone):"";
+ var traveler=(s.travelerName||s.travelerPhone)?("出行人:"+s.travelerName+s.travelerPhone):"";
  var price=c.total>0?("包车"+fmt(c.total)+"元"):"";
  var note=s.note?("（备注："+s.note+"）"):"";
- [contact,price,note].forEach(function(x){if(x)L.push(x)});
- L.push("——————————————-");
- [contact,price,note].forEach(function(x){if(x)L.push(x)});
- L.push("——————————————-");
+ [price,note].forEach(function(x){if(x)L.push(x)});
+ if(traveler||note){
+  L.push("——————————————-");
+  [traveler,price,note].forEach(function(x){if(x)L.push(x)});
+  L.push("——————————————-");
+ }else if(s.plateNo||s.driverName||s.driverPhone){
+  L.push("——————————————-");
+ }
  if(s.car)L.push("车    型："+s.car);
  if(s.plateNo)L.push("车牌号："+s.plateNo);
  if(s.driverName)L.push("驾驶员："+s.driverName);
@@ -424,7 +456,7 @@ function saveImage(){
  setTimeout(function(){
   try{
    var s=state(),cv=buildCanvas();
-   lastImg.name=(s.company||"租车")+"-报价单-"+(s.customer||"客户")+"-"+s.date.replace(/-/g,"")+".png";
+   lastImg.name=(s.company||"租车")+"-报价单-"+(s.travelerName||"客户")+"-"+s.date.replace(/-/g,"")+".png";
    lastImg.blob=dataUrlToBlob(cv.toDataURL("image/png"));
    if(lastImg.url)URL.revokeObjectURL(lastImg.url);
    lastImg.url=URL.createObjectURL(lastImg.blob);
@@ -467,8 +499,8 @@ function saveHist(){
 $("btnSave").onclick=saveHist;$("btnSave2").onclick=saveHist;
 function applyState(s){
  curType=({airport:"nt_hq",hongqiao:"nt_hq",pudong:"nt_pd",monthly:"nt_hq"}[s.type]||s.type||"custom"); if(!PRESETS[curType])curType="custom";
- $("company").value=s.company||"";$("customer").value=s.customer||"";$("useDate").value=s.useDate||"";
- $("useTime").value=s.useTime||"";$("tripKind").value=s.tripKind||"包车";$("tripType").value=s.tripType||"单程";$("fromPlace").value=s.fromPlace||"";$("toPlace").value=s.toPlace||"";$("viaRoute").value=s.viaRoute||"";$("clientPhone").value=s.clientPhone||"";$("travelerName").value=s.travelerName||"";$("travelerPhone").value=s.travelerPhone||"";$("itinerary").value=s.itinerary||"";$("plateType").value=s.plateType||"";$("plateNo").value=s.plateNo||"";$("driverName").value=s.driverName||"";$("driverPhone").value=s.driverPhone||"";$("flightNo").value=s.flightNo||"";$("pickupSign").value=s.pickupSign||"";$("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
+ $("company").value=s.company||"";$("useDate").value=s.useDate||"";
+ $("useTime").value=s.useTime||"";$("tripKind").value=s.tripKind||"包车";$("tripType").value=s.tripType||"单程";$("fromPlace").value=s.fromPlace||"";$("toPlace").value=s.toPlace||"";$("viaRoute").value=s.viaRoute||"";$("travelerName").value=s.travelerName||s.customer||"";$("travelerPhone").value=s.travelerPhone||s.clientPhone||"";$("itinerary").value=s.itinerary||"";$("plateType").value=s.plateType||"";$("plateNo").value=s.plateNo||"";$("driverName").value=s.driverName||"";$("driverPhone").value=s.driverPhone||"";$("flightNo").value=s.flightNo||"";$("flightMode").value=s.flightMode||(/^[GDC]/i.test(s.flightNo||"")?"train":"flight");$("pickupSign").value=s.pickupSign||"";$("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
  $("price").value=s.price;$("qty").value=s.qty||1;$("unit").value=s.unit||"元";
  $("invoice").value=s.invoice||"";$("validDays").value=s.validDays||15;$("note").value=s.note||"";
  $("contact").value=s.contact||"";$("phone").value=s.phone||"";
@@ -481,7 +513,7 @@ function renderHist(){
  box.innerHTML="";
  h.forEach(function(s,i){
   var div=document.createElement("div");div.className="histItem";
-  div.innerHTML='<div><div class="t">'+esc(s.customer||s.title||"报价")+'　¥'+esc(fmt(s.total!=null?s.total:s.price))+'</div><div class="s">'+esc(s.date)+'　'+esc(s.title)+'</div></div>';
+  div.innerHTML='<div><div class="t">'+esc(s.travelerName||s.customer||s.title||"报价")+'　¥'+esc(fmt(s.total!=null?s.total:s.price))+'</div><div class="s">'+esc(s.date)+'　'+esc(s.title)+'</div></div>';
   var load=document.createElement("button");load.textContent="调出来";
   load.onclick=function(){applyState(s);window.scrollTo({top:0,behavior:"smooth"});toast("已调出，改完就能发")};
   var del=document.createElement("button");del.textContent="删除";del.className="delH";
