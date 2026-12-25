@@ -111,7 +111,7 @@ function render(){
  }).join("");
  $("sheet").innerHTML='<div class="sheetHead"><div class="co">'+esc(co)+'</div>'+
   '<div class="boss">（总调度：吴松林 13606291448）</div>'+
-  '<div class="meta">派车单　单号 '+esc(qno)+'　'+esc(today())+'</div></div>'+
+  '<div class="meta">单号 '+esc(qno)+'　'+esc(today())+'</div></div>'+
   '<div class="body">'+body+'</div>';
 }
 $("content").addEventListener("input",render);
@@ -135,7 +135,7 @@ function buildCanvas(){
  function add(text,size,bold,color,gap){items.push({text:text,size:size,bold:!!bold,color:color||"#2b2118",gap:gap||14})}
  add(co,54,true,"#3a2a1e",6);
  add("（总调度：吴松林 13606291448）",40,true,"#a34a2b",8);
- add("派车单　单号 "+qno+"　"+today(),28,false,"#7a6a5c",30);
+ add("单号 "+qno+"　"+today(),28,false,"#7a6a5c",30);
  lines().forEach(function(x){
   if(!x.trim())add(" ",30,false,"#2b2118",6);
   else if(isDiv(x))add(x,30,false,"#c9b8a6",10);
