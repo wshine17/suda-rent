@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>速达车队 · 派车单</title>
+<title>南通速达车队 · 派车单</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ivory:#f7f3ec;--card:#fffdf8;--terra:#c25e3a;--terra-d:#a34a2b;--ink:#2b2118;--mut:#7a6a5c;--line:#e7dccb;--green:#2e7d5b;--red:#b3402e}
@@ -53,14 +53,14 @@ input:focus,textarea:focus{outline:2px solid var(--terra);border-color:var(--ter
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1 id="topCo">速达车队 · 派车单</h1><p>整段粘贴 → 点绿色按钮复制，发微信就行</p></div>
+  <div class="top"><h1 id="topCo">南通速达车队 · 派车单</h1><p>整段粘贴 → 点绿色按钮复制，发微信就行</p></div>
 
   <div class="card">
     <h2><span class="n">1</span>整段粘贴派车内容</h2>
     <textarea id="content" rows="14" placeholder="整段粘贴派车内容" autocomplete="off"></textarea>
     <p class="hint">粘贴什么样，派车单就是什么样，一字不改。草稿自动保存，关掉再打开还在。</p>
     <label>公司名称（可修改，改了会记住）</label>
-    <input id="company" value="速达车队">
+    <input id="company" value="南通速达车队">
   </div>
 
   <div class="card" id="sheetCard" style="padding:12px">
@@ -100,7 +100,7 @@ function isDiv(x){return /^[—\-－_]{6,}$/.test(x.trim())}
 function isKind(x){return /^(接机|送机|包车)$/.test(x.trim())}
 var draftTimer=null;
 function render(){
- var co=$("company").value.trim()||"速达车队";
+ var co=$("company").value.trim()||"南通速达车队";
  $("topCo").textContent=co+" · 派车单";
  var body=lines().map(function(x){
   if(!x.trim())return '<div>&nbsp;</div>';
@@ -110,7 +110,7 @@ function render(){
   return '<div>'+esc(x)+'</div>';
  }).join("");
  $("sheet").innerHTML='<div class="sheetHead"><div class="co">'+esc(co)+'</div>'+
-  '<div class="boss">（总调度：吴松林，13606291448）</div>'+
+  '<div class="boss">（总调度：吴松林 13606291448）</div>'+
   '<div class="meta">派车单　单号 '+esc(qno)+'　'+esc(today())+'</div></div>'+
   '<div class="body">'+body+'</div>';
  clearTimeout(draftTimer);
@@ -136,10 +136,10 @@ function copyText(){
 $("btnCopy").onclick=copyText;
 
 function buildCanvas(){
- var co=$("company").value.trim()||"速达车队",W=1080,pad=72,items=[];
+ var co=$("company").value.trim()||"南通速达车队",W=1080,pad=72,items=[];
  function add(text,size,bold,color,gap){items.push({text:text,size:size,bold:!!bold,color:color||"#2b2118",gap:gap||14})}
  add(co,54,true,"#3a2a1e",6);
- add("（总调度：吴松林，13606291448）",40,true,"#a34a2b",8);
+ add("（总调度：吴松林 13606291448）",40,true,"#a34a2b",8);
  add("派车单　单号 "+qno+"　"+today(),28,false,"#7a6a5c",30);
  lines().forEach(function(x){
   if(!x.trim())add(" ",30,false,"#2b2118",6);
@@ -177,7 +177,7 @@ function saveImage(){
  setTimeout(function(){
   try{
    var cv=buildCanvas();
-   lastImg.name=($("company").value.trim()||"速达车队")+"-派车单-"+today().replace(/-/g,"")+".png";
+   lastImg.name=($("company").value.trim()||"南通速达车队")+"-派车单-"+today().replace(/-/g,"")+".png";
    lastImg.blob=dataUrlToBlob(cv.toDataURL("image/png"));
    if(lastImg.url)URL.revokeObjectURL(lastImg.url);
    lastImg.url=URL.createObjectURL(lastImg.blob);
@@ -241,7 +241,7 @@ function renderHist(){
  var restored=false;
  try{
   var d=JSON.parse(localStorage.getItem("dispatchDraft")||"null");
-  if(d&&d.content){$("content").value=d.content;if(d.company)$("company").value=d.company;restored=true}
+  if(d&&d.content){$("content").value=d.content;if(d.company)$("company").value=(d.company==="速达车队"?"南通速达车队":d.company);restored=true}
  }catch(e){}
  render();renderHist();
  if(restored)toast("已恢复上次没发完的草稿");
