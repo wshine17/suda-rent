@@ -87,27 +87,11 @@ button[disabled]{opacity:.55}
 <div class="wrap">
   <div class="top">
     <h1 id="topCo">速达车队 · 报价工具</h1>
-    <p>选类型 → 填客户 → 点绿色按钮复制，发微信就行</p>
+    <p>填信息 → 点绿色按钮复制，发微信就行</p>
   </div>
 
   <div class="card">
-    <h2><span class="n">1</span>选报价类型</h2>
-    <div class="types" id="typeBtns">
-      <button type="button" data-type="nt_hq" class="on">南通→虹桥机场<small>600 元全包</small></button>
-      <button type="button" data-type="hq_nt">虹桥机场→南通<small>600 元全包</small></button>
-      <button type="button" data-type="nt_pd">南通→浦东机场<small>600 元全包</small></button>
-      <button type="button" data-type="pd_nt">浦东机场→南通<small>600 元全包</small></button>
-      <button type="button" data-type="nt_sh">南通市区→上海市区<small>600 元单程</small></button>
-      <button type="button" data-type="sh_nt">上海市区→南通市区<small>600 元单程</small></button>
-      <button type="button" data-type="xingdong">兴东机场接送<small>价格自己填</small></button>
-      <button type="button" data-type="day">市内包天<small>价格自己填</small></button>
-      <button type="button" data-type="custom">自定义<small>自己写</small></button>
-    </div>
-    <noscript><p class="hint">当前预览环境未运行脚本，选项可看但点选和自动算价需用浏览器或微信「用浏览器打开」。</p></noscript>
-  </div>
-
-  <div class="card">
-    <h2><span class="n">2</span>填派车信息</h2>
+    <h2><span class="n">1</span>填派车信息</h2>
     <div class="grid2">
       <div><label>用车日期</label><input id="useDate" type="date"></div>
       <div><label>出发时间</label><input id="useTime" type="time"></div>
@@ -121,10 +105,8 @@ button[disabled]{opacity:.55}
     </div>
     <div class="grid2">
       <div><label>上车地点</label><input id="fromPlace" placeholder="上车地点" autocomplete="off"></div>
-      <div><label>下车地点</label><input id="toPlace" value="虹桥机场" autocomplete="off"></div>
+      <div><label>下车地点</label><input id="toPlace" placeholder="下车地点" autocomplete="off"></div>
     </div>
-    <div class="chips" id="placeChips"></div>
-    <p class="hint" style="margin-top:4px">点常用地点，填进刚点的上车/下车框</p>
     <div class="grid2">
       <div><label>出行人姓名</label><input id="travelerName" placeholder="出行人姓名" autocomplete="off"></div>
       <div><label>出行人电话</label><input id="travelerPhone" type="tel" placeholder="出行人电话" autocomplete="off"></div>
@@ -140,7 +122,6 @@ button[disabled]{opacity:.55}
         </div>
       </div>
     </div>
-    <div class="chips" id="priceChips"><button type="button">¥550</button><button type="button">¥600</button><button type="button">¥650</button><button type="button">¥700</button></div>
     <div class="totalBar"><div class="lab">总价</div><div class="val" id="totalVal">¥600</div></div>
     <p class="hint" id="totalBreak"></p>
   </div>
@@ -167,10 +148,6 @@ button[disabled]{opacity:.55}
     <textarea id="vehicleInfo" rows="4" placeholder="把车辆信息整段粘贴在这里，例如：&#10;车型：别克商务车&#10;车牌号：沪XXX&#10;驾驶员：王师傅&#10;电话：138..." autocomplete="off"></textarea>
     <label>公司名称（可修改，改了会记住）</label>
     <input id="company" value="速达车队">
-    <div class="grid2">
-      <div><label>联系人</label><input id="contact" value="吴松林"></div>
-      <div><label>电话</label><input id="phone" type="tel" value="13606291448"></div>
-    </div>
     <input type="hidden" id="route" value="南通 → 虹桥机场">
     <input type="hidden" id="title" value="南通 → 虹桥机场接送（单程）">
     <input type="hidden" id="unit" value="元/趟">
@@ -180,13 +157,13 @@ button[disabled]{opacity:.55}
   </div>
 
   <div class="card" id="sheetCard" style="padding:12px">
-    <h2 class="noPrint" style="padding:4px 4px 0"><span class="n">3</span>派车单预览</h2>
-    <div id="sheet"><div class="sheetHead"><div class="co">速达车队</div><div class="meta">商业报价单</div></div><div class="sheetTitle">南通 → 虹桥机场接送（单程）</div><div class="priceBar"><div class="lab">可开具发票 · 支持对公转账</div><div class="val">¥ 600</div></div><div class="foot">联系人：<b>吴松林</b>　<a href="tel:13606291448">13606291448</a></div></div>
+    <h2 class="noPrint" style="padding:4px 4px 0"><span class="n">2</span>派车单预览</h2>
+    <div id="sheet"><div class="sheetHead"><div class="co">速达车队</div><div style="font-size:20px;font-weight:700;color:#a34a2b;margin-top:2px">（总调度：吴松林，13606291448）</div><div class="meta">派车单</div></div><div class="sheetTitle">南通 → 虹桥机场接送（单程）</div><div class="priceBar"><div class="lab">可开具发票 · 支持对公转账</div><div class="val">¥ 600</div></div></div>
     <div class="bigBtns noPrint">
       <button id="btnImage">🖼 生成图片分享</button>
       <button id="btnPrint">🖨 打印 / 存 PDF</button>
       <button id="btnSave">💾 存入历史记录</button>
-      <a id="btnCall" href="tel:13606291448">📞 拨打电话</a>
+      <a href="tel:13606291448">📞 拨打总调度</a>
     </div>
     <p class="hint noPrint">生成图片后选微信发给客户；打印时选「另存为 PDF」。</p>
   </div>
@@ -242,10 +219,6 @@ function quoteNo(){var d=new Date();return "Q"+d.getFullYear()+String(d.getMonth
 var qno=quoteNo();
 var toastTimer=null;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
 
-/* 类型按钮（静态HTML，JS只绑定） */
-document.querySelectorAll("#typeBtns button").forEach(function(b){
- b.onclick=function(){applyPreset(b.dataset.type)};
-});
 function applyPreset(k){
  curType=k;var p=PRESETS[k];
  $("title").value=p.title;$("route").value=p.route;$("tripKind").value=p.kind||"包车";$("fromPlace").value=p.from||"";$("toPlace").value=p.to||"";$("tripType").value="单程";$("price").value=p.price;$("unit").value=p.unit;$("invoice").value=p.invoice;
@@ -254,14 +227,7 @@ function applyPreset(k){
  qno=quoteNo();renderPriceChips();render();
  if(p.price===""){$("price").focus();toast("填上价格就行")}
 }
-function renderPriceChips(){
- var box=$("priceChips");box.innerHTML="";
- (PRESETS[curType].prices||[]).forEach(function(v){
-  var b=document.createElement("button");b.textContent="¥"+fmt(v);
-  b.onclick=function(){$("price").value=v;render()};
-  box.appendChild(b);
- });
-}
+function renderPriceChips(){}
 function renderCustChips(){
  var box=$("custChips");box.innerHTML="";
  var seen={},names=[];
@@ -283,7 +249,7 @@ function state(){
  return{type:curType,company:$("company").value.trim(),flightMode:$("flightMode").value,
   useDate:$("useDate").value,useTime:$("useTime").value,tripKind:$("tripKind").value,tripType:$("tripType").value,fromPlace:$("fromPlace").value.trim(),toPlace:$("toPlace").value.trim(),viaRoute:$("viaRoute").value.trim(),travelerName:$("travelerName").value.trim(),travelerPhone:$("travelerPhone").value.trim(),itinerary:$("itinerary").value.trim(),plateType:$("plateType").value,vehicleInfo:$("vehicleInfo").value.trim(),flightNo:$("flightNo").value.trim(),pickupSign:$("pickupSign").value.trim(),car:$("car").value.trim(),route:$("route").value.trim(),title:$("title").value.trim(),
   price:$("price").value,qty:c.qty,unit:$("unit").value.trim(),invoice:$("invoice").value.trim(),
-  validDays:$("validDays").value,note:$("note").value.trim(),contact:$("contact").value.trim(),phone:$("phone").value.trim(),
+  validDays:$("validDays").value,note:$("note").value.trim(),contact:"吴松林",phone:"13606291448",
   total:c.total,rows:JSON.parse(JSON.stringify(rows)),qno:qno,date:today()};
 }
 function secHtml(name,arr){
@@ -294,28 +260,26 @@ function secHtml(name,arr){
 var draftTimer=null;
 function render(){
  var s=state(),c=calc();
- document.querySelectorAll("#typeBtns button").forEach(function(b){b.classList.toggle("on",b.dataset.type===curType)});
  if(window.syncSegs)syncSegs();
  $("topCo").textContent=(s.company||"租车")+" · 报价工具";
- $("btnCall").href="tel:"+s.phone.replace(/[^0-9+]/g,"");
  $("totalVal").innerHTML="¥"+fmt(c.total)+(c.qty>1?"":' <small>'+esc(s.unit)+"</small>");
  $("totalBreak").textContent=c.parts.length?("算法："+c.parts.join(" ＋ ")+" ＝ ¥"+fmt(c.total)):"";
  var dl=dispatchLines();
  $("sheet").innerHTML=
   '<div class="sheetHead"><div class="co">'+esc(s.company||"速达车队")+'</div>'+
+  '<div style="font-size:20px;font-weight:700;color:#a34a2b;margin-top:2px">（总调度：吴松林，13606291448）</div>'+
   '<div class="meta">派车单　单号 '+esc(s.qno)+'　日期 '+esc(s.date)+'</div></div>'+
   '<div style="font-size:21px;line-height:1.65;padding:6px 2px">'+dl.map(function(x){
     if(x.indexOf("——")===0)return '<div style="color:#c9b8a6;overflow:hidden;white-space:nowrap">'+esc(x)+'</div>';
     if(x.indexOf("包车")===0&&x.slice(-1)==="元")return '<div style="font-weight:800;color:#a34a2b;font-size:24px">'+esc(x)+'</div>';
-    return '<div>'+esc(x)+'</div>'}).join("")+'</div>'+
-  '<div class="foot">联系人：<b>'+esc(s.contact)+'</b>　<a href="tel:'+esc(s.phone)+'">'+esc(s.phone)+'</a></div>';
+    return '<div>'+esc(x)+'</div>'}).join("")+'</div>'
  clearTimeout(draftTimer);
  draftTimer=setTimeout(function(){
   try{localStorage.setItem("quoteDraft",JSON.stringify(s));
       localStorage.setItem("quoteSettings",JSON.stringify({company:s.company,contact:s.contact,phone:s.phone,plateType:s.plateType,vehicleInfo:s.vehicleInfo,car:s.car}))}catch(e){}
  },300);
 }
-["useDate","useTime","fromPlace","toPlace","viaRoute","travelerName","travelerPhone","itinerary","plateType","vehicleInfo","car","flightNo","pickupSign","price","qty","note","company","contact","phone"].forEach(function(id){
+["useDate","useTime","fromPlace","toPlace","viaRoute","travelerName","travelerPhone","itinerary","plateType","vehicleInfo","car","flightNo","pickupSign","price","qty","note","company"].forEach(function(id){
  $(id).addEventListener("input",render);$(id).addEventListener("change",render);
 });
 $("qtyMinus").onclick=function(){$("qty").value=Math.max(1,(Number($("qty").value)||1)-1);render()};
@@ -336,14 +300,6 @@ document.querySelectorAll(".seg[data-for] button").forEach(function(b){
 });
 document.querySelectorAll("#flightSeg button").forEach(function(b){
  b.onclick=function(){$("flightMode").value=b.dataset.val;render();$("flightNo").focus()};
-});
-/* 常用地点快捷词：填进最近点的上车/下车框 */
-var lastPlace="fromPlace";
-["fromPlace","toPlace"].forEach(function(id){$(id).addEventListener("focus",function(){lastPlace=id})});
-["浦东机场1号","虹桥机场","晓风印月东门","东院区","南通市区","上海市区","兴东机场"].forEach(function(n){
- var b=document.createElement("button");b.type="button";b.textContent=n;
- b.onclick=function(){$(lastPlace).value=n;render()};
- $("placeChips").appendChild(b);
 });
 
 /* 复制微信文本（派车单版式） */
@@ -395,6 +351,7 @@ function buildCanvas(){
  var s=state(),c=calc(),W=1080,pad=72,lines=[];
  function add(text,size,bold,color,gap){lines.push({text:text,size:size,bold:!!bold,color:color||"#2b2118",gap:gap||14})}
  add(s.company||"速达车队",54,true,"#3a2a1e",6);
+ add("（总调度：吴松林，13606291448）",40,true,"#a34a2b",8);
  add("派车单　单号 "+s.qno+"　"+s.date,28,false,"#7a6a5c",30);
  dispatchLines().forEach(function(x){
   if(x.indexOf("——")===0)add(x,30,false,"#c9b8a6",10);
@@ -402,7 +359,6 @@ function buildCanvas(){
   else if(x==="接机"||x==="送机"||x==="包车")add(x,48,true,"#2b2118",12);
   else add(x,38,false,"#2b2118",12);
  });
- add("联系人："+s.contact+"　"+s.phone,32,true,"#3a2a1e",6);
  var cv=document.createElement("canvas"),ctx=cv.getContext("2d");
  function wrapText(text,maxW){
   var out=[],cur="";
@@ -505,7 +461,6 @@ function applyState(s){
  $("useTime").value=s.useTime||"";$("tripKind").value=s.tripKind||"包车";$("tripType").value=s.tripType||"单程";$("fromPlace").value=s.fromPlace||"";$("toPlace").value=s.toPlace||"";$("viaRoute").value=s.viaRoute||"";$("travelerName").value=s.travelerName||s.customer||"";$("travelerPhone").value=s.travelerPhone||s.clientPhone||"";$("itinerary").value=s.itinerary||"";$("plateType").value=s.plateType||"";$("vehicleInfo").value=vehicleInfoFrom(s);$("flightNo").value=s.flightNo||"";$("flightMode").value=s.flightMode||(/^[GDC]/i.test(s.flightNo||"")?"train":"flight");$("pickupSign").value=s.pickupSign||"";$("car").value=s.car||"";$("route").value=s.route||"";$("title").value=s.title||"";
  $("price").value=s.price;$("qty").value=s.qty||1;$("unit").value=s.unit||"元";
  $("invoice").value=s.invoice||"";$("validDays").value=s.validDays||15;$("note").value=s.note||"";
- $("contact").value=s.contact||"";$("phone").value=s.phone||"";
  rows=JSON.parse(JSON.stringify(s.rows||{standard:[],extra:[],pay:[]}));
  qno=quoteNo();renderPriceChips();render();
 }
@@ -546,7 +501,7 @@ function renderHist(){
   var draft=JSON.parse(localStorage.getItem("quoteDraft")||"null");
   if(draft&&draft.title&&draft.type!=="monthly"){applyState(draft);restored=true}
  }catch(e){}
- if(!restored){applyPreset("nt_hq");try{var st=JSON.parse(localStorage.getItem("quoteSettings")||"null");if(st){if(st.company)$("company").value=st.company;if(st.plateType)$("plateType").value=st.plateType;var _v=vehicleInfoFrom(st);if(_v)$("vehicleInfo").value=_v;if(st.car)$("car").value=st.car;render()}}catch(e){}}
+ if(!restored){curType="custom";$("price").value="";$("qty").value=1;renderPriceChips();render();try{var st=JSON.parse(localStorage.getItem("quoteSettings")||"null");if(st){if(st.company)$("company").value=st.company;if(st.plateType)$("plateType").value=st.plateType;var _v=vehicleInfoFrom(st);if(_v)$("vehicleInfo").value=_v;if(st.car)$("car").value=st.car;render()}}catch(e){}}
  renderHist();renderCustChips();
  if(restored)toast("已恢复上次没发完的草稿");
 })();
