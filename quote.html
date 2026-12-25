@@ -109,7 +109,7 @@ function render(){
   if(isKind(x))return '<div class="kind">'+esc(x)+'</div>';
   return '<div>'+esc(x)+'</div>';
  }).join("");
- $("sheet").innerHTML='<div class="sheetHead"><div class="co">'+esc(co)+'</div>'+
+ $("sheet").innerHTML='<div class="sheetHead"><div class="co">'+esc(co)+'→派车单</div>'+
   '<div class="boss">（总调度：吴松林 13606291448）</div>'+
   '<div class="meta">单号 '+esc(qno)+'　'+esc(today())+'</div></div>'+
   '<div class="body">'+body+'</div>';
@@ -133,7 +133,7 @@ function copyText(){
 function buildCanvas(){
  var co=$("company").value.trim()||"南通速达车队",W=1080,pad=72,items=[];
  function add(text,size,bold,color,gap){items.push({text:text,size:size,bold:!!bold,color:color||"#2b2118",gap:gap||14})}
- add(co,54,true,"#3a2a1e",6);
+ add(co+"→派车单",54,true,"#3a2a1e",6);
  add("（总调度：吴松林 13606291448）",40,true,"#a34a2b",8);
  add("单号 "+qno+"　"+today(),28,false,"#7a6a5c",30);
  lines().forEach(function(x){
