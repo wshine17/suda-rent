@@ -100,6 +100,7 @@ function isDiv(x){return /^[—\-－_]{6,}$/.test(x.trim())}
 function isKind(x){return /^(接机|送机|包车)$/.test(x.trim())}
 var draftTimer=null;
 function render(){
+ qno=quoteNo();
  var co=$("company").value.trim()||"南通速达车队";
  $("topCo").textContent=co+" · 派车单";
  var body=lines().map(function(x){
