@@ -121,7 +121,7 @@ function render(){
  }).join("");
  $("sheet").innerHTML='<div class="sheetHead"><img class="logo" src="'+LOGO_SRC+'" alt="NTSD"><div class="headMain"><div class="co">'+esc(co)+' · '+esc(docType)+'</div>'+
   '<div class="boss">车队总调度 吴松林 13606291448</div>'+
-  '<div class="meta">单号 '+esc(qno)+'　'+esc(today())+'</div></div><div class="qr"><img src="'+QR_SRC+'" alt="微信扫码包车"></div></div>'+
+  '<div class="meta">运行单号 '+esc(qno)+'<br>派单日期 '+esc(today())+'</div></div><div class="qr"><img src="'+QR_SRC+'" alt="微信扫码包车"></div></div>'+
   '<div class="body">'+body+'</div>';
 }
 $("content").addEventListener("input",render);
