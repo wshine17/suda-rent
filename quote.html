@@ -25,8 +25,8 @@ input:focus,textarea:focus{outline:2px solid var(--terra);border-color:var(--ter
 .sheetHead{border-bottom:3px solid var(--terra);padding-bottom:12px;display:flex;gap:12px;align-items:flex-start}
 .sheetHead .logo{width:72px;height:72px;flex:0 0 72px}
 .sheetHead .headMain{flex:1;min-width:0}
-.sheetHead .qr{width:118px;flex:0 0 118px;text-align:center}
-.sheetHead .qr img{width:118px;display:block}
+.sheetHead .qr{width:104px;flex:0 0 104px;text-align:center}
+.sheetHead .qr img{width:104px;display:block}
 .docBtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
 .docBtns button{min-height:52px;font-size:19px;font-weight:800;border-radius:13px;border:2px solid var(--line);background:#fff;color:var(--mut);cursor:pointer}
 .docBtns button.on{background:var(--terra);border-color:var(--terra);color:#fff}
@@ -145,7 +145,7 @@ function buildCanvas(){
  var co=$("company").value.trim()||"南通速达租车",W=1080,pad=72,items=[];
  function add(text,size,bold,color,gap){items.push({text:text,size:size,bold:!!bold,color:color||"#2b2118",gap:gap||14})}
  add(co+" · "+docType,48,true,"#3a2a1e",6);
- add("车队总调度 吴松林 13606291448",40,true,"#a34a2b",8);
+ add("车队总调度 吴松林 13606291448",36,true,"#a34a2b",8);
  add("运行单号 "+qno+"　派单日期 "+today(),28,false,"#7a6a5c",30);
  lines().forEach(function(x){
   if(!x.trim())add(" ",30,false,"#2b2118",6);
@@ -158,14 +158,14 @@ function buildCanvas(){
  function wrap(text,maxW){var out=[],cur="";for(var i=0;i<text.length;i++){if(ctx.measureText(cur+text[i]).width>maxW&&cur){out.push(cur);cur=text[i]}else cur+=text[i]}if(cur)out.push(cur);return out.length?out:[""]}
  var H=pad,rendered=items.map(function(l){
   ctx.font=(l.bold?"700 ":"400 ")+l.size+"px sans-serif";
-  var parts=wrap(l.text,W-pad*2);H+=parts.length*(l.size*1.35)+l.gap;return{parts:parts,l:l};
+  var parts=wrap(l.text,items.indexOf(l)<3?W-pad*2-172-225:W-pad*2);H+=parts.length*(l.size*1.35)+l.gap;return{parts:parts,l:l};
  });
- H=Math.max(H,pad+250);H+=pad-20;cv.width=W;cv.height=H;
+ H=Math.max(H,pad+225);H+=pad-20;cv.width=W;cv.height=H;
  ctx.fillStyle="#fffdf8";ctx.fillRect(0,0,W,H);
  ctx.fillStyle="#c25e3a";ctx.fillRect(0,0,W,14);
  var y=pad;
  if(logoImg.complete&&logoImg.naturalWidth)ctx.drawImage(logoImg,pad,pad-8,150,150);
- if(qrImg.complete&&qrImg.naturalWidth)ctx.drawImage(qrImg,W-pad-235,pad-8,235,235);
+ if(qrImg.complete&&qrImg.naturalWidth)ctx.drawImage(qrImg,W-pad-205,pad-8,205,205);
  rendered.forEach(function(r,idx){
   ctx.font=(r.l.bold?"700 ":"400 ")+r.l.size+"px sans-serif";
   ctx.fillStyle=r.l.color;ctx.textBaseline="top";
